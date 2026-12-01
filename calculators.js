@@ -827,11 +827,80 @@
         }
     };
 
+
+    /* =====================================================================
+       Подложка
+       ===================================================================== */
+
+    var podlozhka = {
+        id: 'podlozhka',
+        storage: 'podlozhka',
+        summaryTitle: 'Смета на подложку',
+        fileBase: 'Смета_подложка',
+        groups: [
+            {
+                title: 'Помещение',
+                fields: [
+                    { id: 'area', label: 'Площадь помещения', unit: 'м²', type: 'number', min: 0, step: 0.5, value: 20, width: 'half' },
+                    {
+                        id: 'reserve', label: 'Запас на нахлёст', type: 'select', value: 5, width: 'half', options: [
+                            { value: 5, label: '5 % — обычная комната' },
+                            { value: 10, label: '10 % — сложная геометрия' }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: 'Рулон',
+                fields: [
+                    { id: 'rollArea', label: 'Площадь рулона', unit: 'м²', type: 'number', min: 0.5, step: 0.5, value: 10, width: 'half', hint: 'Стандарт — 10 м², бывает 15 и 20' },
+                    { id: 'priceRoll', label: 'Цена рулона', unit: '₽', type: 'number', min: 0, step: 10, value: 0, width: 'half', placeholder: 'например, 850' }
+                ]
+            }
+        ],
+        compute: function (state) {
+            var area = positive(state.area);
+            var reserve = num(state.reserve, 5);
+            var rollArea = positive(state.rollArea) || 10;
+            var warnings = [];
+
+            if (area <= 0) {
+                warnings.push('Укажите площадь помещения.');
+            }
+
+            var gross = area * (1 + reserve / 100);
+            var rolls = ceilSafe(gross / rollArea);
+            var bought = rolls * rollArea;
+            var cost = rolls * positive(state.priceRoll);
+
+            return {
+                groups: [
+                    {
+                        title: 'Подложка',
+                        rows: [
+                            row('Площадь с запасом ' + reserve + ' %', gross, 'м²', 2),
+                            row('Рулонов к покупке', rolls, 'рул.', 0, null, true),
+                            row('Купленная площадь', bought, 'м²', 2),
+                            row('Остаток после укладки', Math.max(0, bought - area), 'м²', 2)
+                        ]
+                    },
+                    {
+                        title: 'Стоимость',
+                        rows: [row('Подложка', cost, '₽', 0, cost)]
+                    }
+                ],
+                total: cost,
+                warnings: warnings
+            };
+        }
+    };
+
     return {
         plitka: plitka,
         oboi: oboi,
         kraska: kraska,
         styazhka: styazhka,
+        podlozhka: podlozhka,
         gipsokarton: gipsokarton,
         shtukaturka: shtukaturka,
         teplyyPol: teplyPol,

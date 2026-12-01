@@ -346,6 +346,32 @@ test('тёплый пол: нулевая площадь — предупреж�
     assert.ok(result.warnings.length > 0);
 });
 
+/* ------------------------------------------------------------ подложка */
+
+test('подложка: рулоны с запасом 5 %', () => {
+    const result = Calcs.podlozhka.compute({ area: 20, rollArea: 10, reserve: 5 });
+    assert.equal(Number(findRow(result, 'Площадь с запасом').value.toFixed(2)), 21);
+    assert.equal(findRow(result, 'Рулонов').value, 3);
+    assert.equal(findRow(result, 'Купленная площадь').value, 30);
+});
+
+test('подложка: точное деление не даёт лишний рулон', () => {
+    const result = Calcs.podlozhka.compute({ area: 20, rollArea: 10, reserve: 0 });
+    assert.equal(findRow(result, 'Рулонов').value, 2);
+});
+
+test('подложка: стоимость и остаток', () => {
+    const result = Calcs.podlozhka.compute({ area: 20, rollArea: 10, reserve: 5, priceRoll: 850 });
+    assert.equal(result.total, 3 * 850);
+    assert.equal(findRow(result, 'Остаток').value, 10);
+});
+
+test('подложка: ноль площади — предупреждение', () => {
+    const result = Calcs.podlozhka.compute({ area: 0 });
+    assert.equal(result.total, 0);
+    assert.ok(result.warnings.length > 0);
+});
+
 console.log('');
 if (failures.length > 0) {
     console.error(`Провалено тестов: ${failures.length}, успешно: ${passed}`);

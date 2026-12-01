@@ -58,7 +58,8 @@ const ENGINE_PAGES = [
     { file: 'styazhka/index.html', url: 'https://kevloro.ru/styazhka/', calc: 'styazhka' },
     { file: 'gipsokarton/index.html', url: 'https://kevloro.ru/gipsokarton/', calc: 'gipsokarton' },
     { file: 'shtukaturka/index.html', url: 'https://kevloro.ru/shtukaturka/', calc: 'shtukaturka' },
-    { file: 'teplyy-pol/index.html', url: 'https://kevloro.ru/teplyy-pol/', calc: 'teplyyPol' }
+    { file: 'teplyy-pol/index.html', url: 'https://kevloro.ru/teplyy-pol/', calc: 'teplyyPol' },
+    { file: 'podlozhka/index.html', url: 'https://kevloro.ru/podlozhka/', calc: 'podlozhka' }
 ];
 
 const CONTENT_PAGES = [

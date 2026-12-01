@@ -6,7 +6,7 @@
  * а без интернета калькулятор продолжает работать.
  */
 
-var CACHE_VERSION = 'kevloro-v13';
+var CACHE_VERSION = 'kevloro-v14';
 var NETWORK_TIMEOUT = 3000;
 
 var PRECACHE = [
@@ -22,6 +22,7 @@ var PRECACHE = [
     '/gipsokarton/',
     '/shtukaturka/',
     '/teplyy-pol/',
+    '/podlozhka/',
     '/blog/',
     '/blog/skolko-plitki-v-vannuyu/',
     '/blog/kak-vyrovnyat-pol-pod-laminat/',
