@@ -60,10 +60,28 @@
         return tag;
     }
 
-    // Если сеть заполнила блок позже, показываем его снова; если не заполнила —
-    // прячем, чтобы на странице не осталось пустого прямоугольника.
+    // Сеть может вернуть пустой <ins> без креатива. Считаем блок заполненным,
+    // только если внутри появился видимый iframe или контейнер нормального размера.
+    function isFilled(tag) {
+        if (!tag) {
+            return false;
+        }
+        var frame = tag.querySelector('iframe');
+        if (frame && frame.offsetHeight > 50) {
+            return true;
+        }
+        for (var i = 0; i < tag.children.length; i++) {
+            var child = tag.children[i];
+            if (child.offsetHeight > 50 || child.offsetWidth > 100) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     function watchFill(slot, tag) {
         var revealed = false;
+        var timers = [];
 
         function reveal() {
             if (revealed) {
@@ -74,26 +92,39 @@
             slot.setAttribute('data-ad-filled', '1');
         }
 
-        if (tag.children.length > 0) {
+        function giveUp() {
+            if (revealed) {
+                return;
+            }
+            slot.hidden = true;
+            slot.removeAttribute('data-active');
+        }
+
+        if (isFilled(tag)) {
             reveal();
             return;
         }
 
         var observer = new MutationObserver(function () {
-            if (tag.children.length > 0) {
+            if (isFilled(tag)) {
                 observer.disconnect();
                 reveal();
             }
         });
-        observer.observe(tag, { childList: true, subtree: true });
+        observer.observe(tag, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'width', 'height'] });
 
-        window.setTimeout(function () {
-            observer.disconnect();
-            if (tag.children.length === 0) {
+        timers.push(window.setTimeout(function () {
+            if (!isFilled(tag)) {
                 slot.hidden = true;
-                slot.removeAttribute('data-active');
             }
-        }, FILL_TIMEOUT);
+        }, FILL_TIMEOUT));
+
+        timers.push(window.setTimeout(function () {
+            observer.disconnect();
+            if (!isFilled(tag)) {
+                giveUp();
+            }
+        }, FILL_TIMEOUT * 3));
     }
 
     function activate(slot) {
