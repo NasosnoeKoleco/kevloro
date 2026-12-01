@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Сколько нужно SPC-кварцвинила? Калькулятор пачек</title>
-    <meta name="description" content="Рассчитайте количество пачек SPC-кварцвинила с запасом на подрезку, плотную подложку 1–1,5 мм и плинтус. Смета в Excel, расчёт офлайн.">
+    <title>Калькулятор кварцвинила (SPC): пачки, подложка, цена</title>
+    <meta name="description" content="Рассчитайте пачки кварцвинила SPC с запасом на подрезку, подложку 1–1,5 мм, плинтус и стоимость. Схемы прямой, диагональной и ёлочной раскладки.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://kevloro.ru/spc/">
     <link rel="alternate" type="application/rss+xml" title="Статьи Kevloro" href="https://kevloro.ru/feed.xml">
@@ -28,7 +28,7 @@
     <meta property="og:site_name" content="Kevloro">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:url" content="https://kevloro.ru/spc/">
-    <meta property="og:title" content="Сколько нужно SPC-кварцвинила? Калькулятор пачек">
+    <meta property="og:title" content="Калькулятор кварцвинила (SPC): пачки, подложка, цена">
     <meta property="og:description" content="Расчёт пачек замкового SPC с запасом на подрезку, плотной подложки 1–1,5 мм и плинтуса. Экспорт сметы в Excel и печать бланка.">
     <meta property="og:image" content="https://kevloro.ru/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -36,7 +36,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Kevloro — калькулятор SPC-кварцвинила и сметы">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Сколько нужно SPC-кварцвинила? Калькулятор пачек">
+    <meta name="twitter:title" content="Калькулятор кварцвинила (SPC): пачки, подложка, цена">
     <meta name="twitter:description" content="Расчёт пачек SPC, плотной подложки и плинтуса. Смета в Excel и печать бланка.">
     <meta name="twitter:image" content="https://kevloro.ru/og-image.png">
     <meta name="twitter:image:alt" content="Kevloro — калькулятор SPC-кварцвинила и сметы">
@@ -56,76 +56,106 @@
     </script>
 
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "@id": "https://kevloro.ru/spc/#app",
+      "name": "Kevloro — калькулятор SPC-кварцвинила",
+      "url": "https://kevloro.ru/spc/",
+      "description": "Расчёт количества пачек замкового SPC-кварцвинила с запасом на подрезку, плотной подложки 1–1,5 мм, планок плинтуса и фурнитуры.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ru",
+      "isAccessibleForFree": true,
+      "browserRequirements": "Требуется JavaScript",
+      "featureList": [
+        "Расчёт пачек SPC-кварцвинила с запасом",
+        "Подбор площади подложки по рулонам",
+        "Расчёт плинтуса, углов и порожков",
+        "Смета с ориентировочной стоимостью"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kevloro.ru/spc/#breadcrumbs",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "@id": "https://kevloro.ru/spc/#app",
-          "name": "Kevloro — калькулятор SPC-кварцвинила",
-          "url": "https://kevloro.ru/spc/",
-          "description": "Расчёт количества пачек замкового SPC-кварцвинила с запасом на подрезку, плотной подложки 1–1,5 мм, планок плинтуса и фурнитуры.",
-          "applicationCategory": "UtilityApplication",
-          "operatingSystem": "Any",
-          "inLanguage": "ru",
-          "isAccessibleForFree": true,
-          "browserRequirements": "Требуется JavaScript",
-          "featureList": [
-            "Расчёт пачек SPC-кварцвинила с запасом",
-            "Подбор площади подложки по рулонам",
-            "Расчёт плинтуса, углов и порожков",
-            "Смета с ориентировочной стоимостью"
-          ],
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Калькулятор покрытий",
+          "item": "https://kevloro.ru/"
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://kevloro.ru/spc/#breadcrumbs",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Калькулятор покрытий", "item": "https://kevloro.ru/" },
-            { "@type": "ListItem", "position": 2, "name": "Калькулятор SPC-кварцвинила", "item": "https://kevloro.ru/spc/" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Калькулятор SPC-кварцвинила",
+          "item": "https://kevloro.ru/spc/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kevloro.ru/spc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Какая подложка требуется под замковый кварцвинил SPC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Только тонкая жёсткая подложка 1–1,5 мм с прочностью на сжатие от 300 кПа. Обычная мягкая подложка для ламината прогибается под весом человека, и замки ломаются."
+          }
         },
         {
-          "@type": "FAQPage",
-          "@id": "https://kevloro.ru/spc/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Какая подложка требуется под замковый кварцвинил SPC?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Только тонкая жёсткая подложка 1–1,5 мм с прочностью на сжатие от 300 кПа. Обычная мягкая подложка для ламината прогибается под весом человека, и замки ломаются."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Какой запас кварцвинила закладывать при покупке?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "При прямой укладке — 5–7 %, при диагональной — 10 %, при сложной геометрии помещений или раскладке «ёлочкой» — 12–15 %."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Нужно ли оставлять зазор между SPC и стеной?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Да. Несмотря на стабильность минеральной основы, при сезонных колебаниях температуры SPC расширяется. Технологический зазор по периметру — 8–10 мм, его закрывает плинтус."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Можно ли укладывать SPC-кварцвинил на тёплый пол?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Можно, если температура поверхности пола не превышает +28 °C, а суммарное термосопротивление покрытия с подложкой — не выше 0,15 м²·К/Вт. Подложка нужна перфорированная и жёсткая."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Какой запас кварцвинила закладывать при покупке?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "При прямой укладке — 5–7 %, при диагональной — 10 %, при сложной геометрии помещений или раскладке «ёлочкой» — 12–15 %."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно ли оставлять зазор между SPC и стеной?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Несмотря на стабильность минеральной основы, при сезонных колебаниях температуры SPC расширяется. Технологический зазор по периметру — 8–10 мм, его закрывает плинтус."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли укладывать SPC-кварцвинил на тёплый пол?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Можно, если температура поверхности пола не превышает +28 °C, а суммарное термосопротивление покрытия с подложкой — не выше 0,15 м²·К/Вт. Подложка нужна перфорированная и жёсткая."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как рассчитать количество кварцвинила при укладке ёлочкой?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "При раскладке ёлочкой закладывают 12–15 % запаса: почти каждая планка подрезается под углом. Для комнаты 20 м² это 22,4–23 м², то есть на 1–2 пачки больше, чем при прямой укладке."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько подложки нужно под кварцвинил?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Подложку считают по площади помещения с запасом 5 %: на 20 м² нужно 21 м², то есть 3 рулона по 10 м² с небольшим остатком. Толщина — 1–1,5 мм, прочность на сжатие — от 300 кПа."
+          }
         }
       ]
     }
+  ]
+}
     </script>
 
     <!-- Yandex.Metrika counter -->
@@ -391,6 +421,52 @@
             </ul>
         </section>
 
+        <section class="card" id="schemeCard" aria-labelledby="scheme-heading">
+            <h2 class="section-title" id="scheme-heading">Схемы раскладки и запас</h2>
+            <p class="field-hint" style="margin:8px 0 12px">От схемы зависит расход на подрезку: 5–7 % при прямой, 10 % по диагонали, 12–15 % для «ёлочки».</p>
+            <div class="related-grid">
+                <div class="related-card">
+                    <strong>Прямая</strong>
+                    <span>Планки вдоль света. Минимум подрезки.</span>
+                    <svg viewBox="0 0 120 60" width="100%" height="46" aria-hidden="true" style="margin-top:8px">
+                        <rect x="0" y="0" width="120" height="60" fill="none" stroke="#c9d3e6" stroke-width="1.5" rx="4"/>
+                        <g fill="#3556f5" opacity="0.55">
+                            <rect x="6" y="8" width="108" height="10" rx="2"/>
+                            <rect x="6" y="20" width="108" height="10" rx="2"/>
+                            <rect x="6" y="32" width="108" height="10" rx="2"/>
+                            <rect x="6" y="44" width="108" height="10" rx="2"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="related-card">
+                    <strong>По диагонали</strong>
+                    <span>Планки под 45°. Запас 10 %.</span>
+                    <svg viewBox="0 0 120 60" width="100%" height="46" aria-hidden="true" style="margin-top:8px">
+                        <rect x="0" y="0" width="120" height="60" fill="none" stroke="#c9d3e6" stroke-width="1.5" rx="4"/>
+                        <g fill="#6d4dff" opacity="0.55" transform="rotate(-45 60 30)">
+                            <rect x="10" y="6" width="100" height="9" rx="2"/>
+                            <rect x="10" y="18" width="100" height="9" rx="2"/>
+                            <rect x="10" y="30" width="100" height="9" rx="2"/>
+                            <rect x="10" y="42" width="100" height="9" rx="2"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="related-card">
+                    <strong>Ёлочка</strong>
+                    <span>Самый большой расход: 12–15 %.</span>
+                    <svg viewBox="0 0 120 60" width="100%" height="46" aria-hidden="true" style="margin-top:8px">
+                        <rect x="0" y="0" width="120" height="60" fill="none" stroke="#c9d3e6" stroke-width="1.5" rx="4"/>
+                        <g fill="#14b8a6" opacity="0.6">
+                            <rect x="12" y="12" width="38" height="9" rx="2" transform="rotate(45 31 16)"/>
+                            <rect x="46" y="12" width="38" height="9" rx="2" transform="rotate(-45 65 16)"/>
+                            <rect x="12" y="36" width="38" height="9" rx="2" transform="rotate(-45 31 40)"/>
+                            <rect x="46" y="36" width="38" height="9" rx="2" transform="rotate(45 65 40)"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
         <section class="card" id="seoTableCard" aria-labelledby="norms-heading">
             <h2 class="section-title" id="norms-heading">Технические требования к монтажу SPC</h2>
             <p class="field-hint" style="margin:8px 0 0">Соблюдение этих параметров сохраняет гарантию производителя на замковое соединение.</p>
@@ -432,6 +508,14 @@
                 <details>
                     <summary>Можно ли укладывать SPC-кварцвинил на тёплый пол?</summary>
                     <p>Можно, если температура поверхности пола не превышает +28 °C, а суммарное термосопротивление покрытия с подложкой — не выше 0,15 м²·К/Вт. Подложка нужна перфорированная и жёсткая.</p>
+                </details>
+                            <details>
+                    <summary>Как рассчитать количество кварцвинила при укладке ёлочкой?</summary>
+                    <p>При раскладке ёлочкой закладывают 12–15 % запаса: почти каждая планка подрезается под углом. Для комнаты 20 м² это 22,4–23 м², то есть на 1–2 пачки больше, чем при прямой укладке.</p>
+                </details>
+                <details>
+                    <summary>Сколько подложки нужно под кварцвинил?</summary>
+                    <p>Подложку считают по площади помещения с запасом 5 %: на 20 м² нужно 21 м², то есть 3 рулона по 10 м² с небольшим остатком. Толщина — 1–1,5 мм, прочность на сжатие — от 300 кПа.</p>
                 </details>
             </div>
         </section>
