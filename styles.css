@@ -1984,6 +1984,26 @@ select {
     text-align: center;
 }
 
+/* Заполненный блок: сеть сама ставит пометку «Реклама», рамка и подпись не нужны */
+.ad-slot[data-ad-filled="1"] .ad-slot-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+}
+
+.ad-slot[data-ad-filled="1"] .ad-label {
+    display: none;
+}
+
+.ad-slot[data-ad-filled="1"] {
+    margin: 14px 0;
+}
+
 /* Cookie-баннер */
 .consent {
     position: fixed;
