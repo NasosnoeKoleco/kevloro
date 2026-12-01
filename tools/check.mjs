@@ -330,6 +330,23 @@ if (!/Sitemap: https:\/\/kevloro\.ru\/sitemap\.xml/.test(read('robots.txt'))) {
     fail('robots.txt: нет ссылки на sitemap');
 }
 
+// ads.txt: подтверждение права VK продавать рекламу на площадке
+if (exists('ads.txt')) {
+    const ads = read('ads.txt');
+    const adsLines = ads.split('\n').filter((line) => line.trim() && !line.trim().startsWith('#'));
+    if (adsLines.length < 10) {
+        fail('ads.txt: подозрительно мало записей — файл обрезан?');
+    }
+    if (!ads.includes('1092363493')) {
+        fail('ads.txt: не найден ID площадки 1092363493');
+    }
+    if (/^\uFEFF/.test(ads)) {
+        fail('ads.txt: файл начинается с BOM');
+    }
+} else {
+    fail('ads.txt: файл отсутствует');
+}
+
 // --- 7. Манифест и иконки ------------------------------------------------
 let manifest;
 try {
