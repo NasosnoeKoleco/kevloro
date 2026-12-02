@@ -2011,6 +2011,15 @@ select {
     margin: 14px 0;
 }
 
+/* На телефоне карточка узкая: даём блоку чуть больше ширины, иначе креатив 336 px
+   не помещается в контейнер и сеть его не отдаёт */
+@media (max-width: 520px) {
+    .ad-slot {
+        margin-left: -10px;
+        margin-right: -10px;
+    }
+}
+
 /* Cookie-баннер */
 .consent {
     position: fixed;

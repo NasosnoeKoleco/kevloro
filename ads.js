@@ -85,6 +85,8 @@
     function watchFill(slot, tag) {
         var revealed = false;
         var collapsed = false;
+        var attempt = 0;
+        var MAX_ATTEMPTS = 3;
 
         function reveal() {
             if (revealed) {
@@ -93,6 +95,23 @@
             revealed = true;
             slot.hidden = false;
             slot.setAttribute('data-ad-filled', '1');
+        }
+
+        function retry() {
+            // Пустой ответ сети — не приговор: следующий запрос часто отдаёт креатив
+            if (isFilled(tag) || revealed || attempt >= MAX_ATTEMPTS) {
+                return;
+            }
+            attempt += 1;
+            var inner = slot.querySelector('.ad-slot-inner');
+            var config = slotConfig(slot.getAttribute('data-ad'));
+            if (!inner || !config || !config.id) {
+                return;
+            }
+            if (tag.parentNode) {
+                tag.parentNode.removeChild(tag);
+            }
+            tag = renderNetwork(inner, config);
         }
 
         if (isFilled(tag)) {
@@ -107,6 +126,9 @@
             }
         });
         observer.observe(tag, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'width', 'height'] });
+
+        window.setTimeout(retry, 4000);
+        window.setTimeout(retry, 9000);
 
         // Сворачиваем пустое место, но продолжаем ждать креатив в фоне
         window.setTimeout(function () {
