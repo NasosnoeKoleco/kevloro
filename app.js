@@ -930,22 +930,32 @@
     });
 
     function buildExportRows(model) {
+        function row(name, value, decimals, unit, sum) {
+            return {
+                name: name,
+                qty: formatNumber(value, decimals),
+                raw: (Number(value) || 0).toFixed(decimals).replace('.', ','),
+                num: (Number(value) || 0).toFixed(decimals),
+                unit: unit,
+                sum: sum === undefined ? null : sum
+            };
+        }
         var rows = [
-            { name: 'Чистая площадь помещений', qty: formatNumber(model.netArea, 2), unit: 'м²', sum: null },
-            { name: 'Площадь покрытия с запасом', qty: formatNumber(model.grossArea, 2), unit: 'м²', sum: null },
-            { name: 'Покрытие в упаковках', qty: model.packs, unit: 'упак.', sum: model.costs.cover },
-            { name: 'Площадь закупаемых пачек', qty: formatNumber(model.boughtArea, 2), unit: 'м²', sum: null },
-            { name: 'Подложка (рулоны по ' + formatNumber(model.underlayAreaPerRoll, 2) + ' м², +5%)', qty: model.underlayRolls, unit: 'рул.', sum: model.costs.underlay },
-            { name: 'Плинтус (планки по ' + formatNumber(model.skirtingLength, 2) + ' м, +5%)', qty: model.skirtingPieces, unit: 'шт', sum: model.costs.skirting },
-            { name: 'Внутренние углы', qty: model.innerCorners, unit: 'шт', sum: null },
-            { name: 'Внешние углы', qty: model.outerCorners, unit: 'шт', sum: null },
-            { name: 'Соединители планок', qty: model.connectors, unit: 'шт', sum: model.costs.connectors },
-            { name: 'Торцевые заглушки', qty: model.endCaps, unit: 'пар', sum: model.costs.endCaps },
-            { name: 'Порожки', qty: model.thresholds, unit: 'шт', sum: model.costs.thresholds },
-            { name: 'Обводы труб', qty: model.pipes, unit: 'шт', sum: model.costs.pipes }
+            row('Чистая площадь помещений', model.netArea, 2, 'м²'),
+            row('Площадь покрытия с запасом', model.grossArea, 2, 'м²'),
+            row('Покрытие в упаковках', model.packs, 0, 'упак.', model.costs.cover),
+            row('Площадь закупаемых пачек', model.boughtArea, 2, 'м²'),
+            row('Подложка (рулоны по ' + formatNumber(model.underlayAreaPerRoll, 2) + ' м², +5%)', model.underlayRolls, 0, 'рул.', model.costs.underlay),
+            row('Плинтус (планки по ' + formatNumber(model.skirtingLength, 2) + ' м, +5%)', model.skirtingPieces, 0, 'шт', model.costs.skirting),
+            row('Внутренние углы', model.innerCorners, 0, 'шт'),
+            row('Внешние углы', model.outerCorners, 0, 'шт'),
+            row('Соединители планок', model.connectors, 0, 'шт', model.costs.connectors),
+            row('Торцевые заглушки', model.endCaps, 0, 'пар', model.costs.endCaps),
+            row('Порожки', model.thresholds, 0, 'шт', model.costs.thresholds),
+            row('Обводы труб', model.pipes, 0, 'шт', model.costs.pipes)
         ];
         if (model.costs.corners > 0) {
-            rows.push({ name: 'Углы (стоимость)', qty: model.innerCorners + model.outerCorners, unit: 'шт', sum: model.costs.corners });
+            rows.push(row('Углы (стоимость)', model.innerCorners + model.outerCorners, 0, 'шт', model.costs.corners));
         }
         return rows;
     }
@@ -971,12 +981,15 @@
             calculate();
         }
         var model = lastModel;
+        var showSums = model.costs.total > 0;
         var rows = buildExportRows(model).map(function (row) {
+            var sum = showSums && row.sum !== null ? row.sum : null;
             return '<tr>' +
                 '<td class="row-item">' + esc(row.name) + '</td>' +
-                '<td class="row-item num">' + esc(row.qty) + '</td>' +
+                '<td class="row-item num" x:num="' + row.num + '">' + esc(row.qty) + '</td>' +
                 '<td class="row-item">' + esc(row.unit) + '</td>' +
-                '<td class="row-item num">' + (row.sum === null ? '—' : esc(formatNumber(row.sum, 0))) + '</td>' +
+                '<td class="row-item num"' + (sum === null ? '' : ' x:num="' + Math.round(sum) + '"') + '>' +
+                (sum === null ? '—' : esc(formatNumber(sum, 0))) + '</td>' +
             '</tr>';
         }).join('');
 
@@ -1006,7 +1019,8 @@
             '<thead><tr><th class="th-header">Наименование позиции</th><th class="th-header num">Количество</th><th class="th-header">Ед. изм.</th><th class="th-header num">Сумма (₽)</th></tr></thead><tbody>' +
             rows +
             '<tr class="total-row"><td class="row-item" colspan="3" style="text-align:right;">ИТОГО ОРИЕНТИРОВОЧНО:</td>' +
-            '<td class="row-item num">' + (model.costs.total > 0 ? esc(formatNumber(model.costs.total, 0)) + ' ₽' : '—') + '</td></tr>' +
+            '<td class="row-item num"' + (model.costs.total > 0 ? ' x:num="' + Math.round(model.costs.total) + '"' : '') + '>' +
+            (model.costs.total > 0 ? esc(formatNumber(model.costs.total, 0)) + ' ₽' : '—') + '</td></tr>' +
             '</tbody></table>' +
             '<h3>По помещениям</h3><table border="1" style="border-collapse:collapse;">' +
             '<thead><tr><th class="th-header">Помещение</th><th class="th-header num">Площадь, м²</th><th class="th-header num">Запас</th><th class="th-header num">С запасом, м²</th></tr></thead>' +
@@ -1026,13 +1040,15 @@
         }
         var model = lastModel;
         var lines = [];
-        lines.push(['Позиция', 'Количество', 'Ед. изм.', 'Сумма, ₽'].join(';'));
+        var showSums = model.costs.total > 0;
+        lines.push(['Позиция', 'Значение', 'Ед. изм.', 'Сумма, ₽'].join(';'));
         buildExportRows(model).forEach(function (row) {
-            lines.push([row.name, row.qty, row.unit, row.sum === null ? '' : String(Math.round(row.sum))].map(function (cell) {
+            var sum = showSums && row.sum !== null ? String(Math.round(row.sum)) : '';
+            lines.push([row.name, row.raw, row.unit, sum].map(function (cell) {
                 return '"' + String(cell).replace(/"/g, '""') + '"';
             }).join(';'));
         });
-        lines.push(['ИТОГО', '', '', String(Math.round(model.costs.total))].join(';'));
+        lines.push(['ИТОГО', '', '', showSums ? String(Math.round(model.costs.total)) : ''].join(';'));
         var csv = '\uFEFF' + lines.join('\r\n');
         var fileName = safeFileName(model.state.clientInfo ? PAGE_CONFIG.fileBase + '_' + model.state.clientInfo : PAGE_CONFIG.fileBase) + '.csv';
         downloadBlob(csv, fileName, 'text/csv;charset=utf-8');

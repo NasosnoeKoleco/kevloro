@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Kevloro 2.1 — дизайн-система
    Светлая и тёмная темы, компоненты калькулятора, печать.
    ========================================================================== */
@@ -1540,6 +1540,13 @@ select {
     #projectsCard,
     #methodCard,
     #relatedCard,
+    #normsCard,
+    #underlayCard,
+    #schemeCard,
+    #articlesCard,
+    .article-list,
+    .article-card,
+    .ad-sentinel,
     .breadcrumbs,
     .nav-links-pills,
     .footer,
@@ -2091,10 +2098,21 @@ select {
 }
 
 .ad-slot[data-active="1"] .ad-slot-inner {
-    min-height: 0;
-    padding: 0;
+    /* Пока сеть ищет креатив, контейнер должен иметь реальную высоту:
+       при нулевой высоте показ не отдаётся вовсе */
+    min-height: 250px;
+    padding: 10px;
     border: 0;
-    background: transparent;
+    background: var(--surface-2);
+}
+
+.ad-slot[data-ad="article-mid"][data-active="1"] .ad-slot-inner {
+    min-height: 280px;
+}
+
+.ad-slot[data-active="1"] .ad-slot-inner:has(iframe) {
+    background: none;
+    padding: 0;
 }
 
 .ad-slot-inner .mrg-tag {

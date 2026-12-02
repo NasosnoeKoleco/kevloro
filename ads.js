@@ -3,10 +3,11 @@
  *
  * Механика:
  *   1. Пока слот не доскроллен, он скрыт и ничего не грузит.
- *   2. При подходе к экрану ads.js создаёт <ins class="mrg-tag"> и один раз
- *      подключает загрузчик сети, затем добавляет задание в MRGtag.
- *   3. Если через 5 секунд блок не заполнился (модерация, блокировщик, сбой
- *      сети), слот снова скрывается — пустого места на странице не остаётся.
+ *   2. При подходе к экрану слот показывается (у контейнера появляется реальная
+ *      высота — иначе сеть не отдаёт креатив), создаётся <ins class="mrg-tag">,
+ *      один раз подключается загрузчик и ставится задание в MRGtag.
+ *   3. Если креатив не пришёл, через 12 секунд слот сворачивается, но наблюдение
+ *      продолжается: сеть может ответить позже, и тогда блок появится сам.
  */
 (function () {
     'use strict';
@@ -18,7 +19,9 @@
         return;
     }
 
-    var FILL_TIMEOUT = 5000;
+    // Сеть может отвечать медленно на первом показе: не сворачиваем раньше 12 с
+    var FILL_TIMEOUT = 12000;
+    var GIVE_UP = 60000;
 
     function slotConfig(name) {
         var map = CONFIG.slots || {};
@@ -81,7 +84,7 @@
 
     function watchFill(slot, tag) {
         var revealed = false;
-        var timers = [];
+        var collapsed = false;
 
         function reveal() {
             if (revealed) {
@@ -90,14 +93,6 @@
             revealed = true;
             slot.hidden = false;
             slot.setAttribute('data-ad-filled', '1');
-        }
-
-        function giveUp() {
-            if (revealed) {
-                return;
-            }
-            slot.hidden = true;
-            slot.removeAttribute('data-active');
         }
 
         if (isFilled(tag)) {
@@ -113,18 +108,26 @@
         });
         observer.observe(tag, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'width', 'height'] });
 
-        timers.push(window.setTimeout(function () {
-            if (!isFilled(tag)) {
+        // Сворачиваем пустое место, но продолжаем ждать креатив в фоне
+        window.setTimeout(function () {
+            if (isFilled(tag)) {
+                reveal();
+                return;
+            }
+            collapsed = true;
+            slot.hidden = true;
+        }, FILL_TIMEOUT);
+
+        // Совсем сдаёмся через минуту
+        window.setTimeout(function () {
+            observer.disconnect();
+            if (!revealed && !collapsed) {
                 slot.hidden = true;
             }
-        }, FILL_TIMEOUT));
-
-        timers.push(window.setTimeout(function () {
-            observer.disconnect();
-            if (!isFilled(tag)) {
-                giveUp();
+            if (!revealed) {
+                slot.removeAttribute('data-active');
             }
-        }, FILL_TIMEOUT * 3));
+        }, GIVE_UP);
     }
 
     function activate(slot) {
@@ -147,6 +150,10 @@
         }
 
         slot.setAttribute('data-active', '1');
+        // Показываем слот до вставки тега: у скрытого контейнера нулевой размер,
+        // и сеть не считает его валидным местом показа.
+        slot.hidden = false;
+
         var placeholder = slot.querySelector('.ad-placeholder');
         if (placeholder) {
             placeholder.remove();
@@ -155,18 +162,15 @@
         try {
             if (hasCustomRenderer) {
                 window.KevloroAdsRender(slot, inner, CONFIG, config);
-                slot.hidden = false;
                 return;
             }
 
             if (hasCode) {
                 inner.insertAdjacentHTML('beforeend', config.code);
-                slot.hidden = false;
                 return;
             }
 
             var tag = renderNetwork(inner, config);
-            slot.hidden = false;
             watchFill(slot, tag);
         } catch (error) {
             slot.hidden = true;

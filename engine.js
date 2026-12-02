@@ -202,22 +202,44 @@
     function collectRows() {
         var rows = [];
         result.groups.forEach(function (group) {
+            // Строки стоимости без цен только шумят в выгрузке
+            if (group.title === 'Стоимость' && !(result.total > 0)) {
+                return;
+            }
             group.rows.forEach(function (item) {
                 rows.push({
                     group: group.title,
                     label: item.label,
-                    value: formatRow(item),
-                    sum: item.sum
+                    value: Number(item.value) || 0,
+                    decimals: typeof item.decimals === 'number' ? item.decimals : 2,
+                    unit: item.unit || '',
+                    sum: item.sum,
+                    // Денежная строка: сумма уже в значении, отдельная колонка не нужна
+                    money: item.unit === '₽'
                 });
             });
         });
         return rows;
     }
 
+    function displayValue(row) {
+        return UI.formatNumber(row.value, row.decimals);
+    }
+
+    function plainValue(row) {
+        return (Number(row.value) || 0).toFixed(row.decimals).replace('.', ',');
+    }
+
+    // Для x:num нужна точка: Excel понимает её как разделитель дробной части
+    function numAttr(row) {
+        return (Number(row.value) || 0).toFixed(row.decimals);
+    }
+
     function buildSummary() {
         var lines = [calc.summaryTitle];
         collectRows().forEach(function (item) {
-            lines.push('• ' + item.label + ': ' + item.value + (item.sum ? ' — ' + UI.formatMoney(item.sum) : ''));
+            lines.push('• ' + item.label + ': ' + displayValue(item) + (item.unit ? ' ' + item.unit : '') +
+                (item.sum ? ' — ' + UI.formatMoney(item.sum) : ''));
         });
         if (result.total > 0) {
             lines.push('Итого: ' + UI.formatMoney(result.total));
@@ -231,25 +253,37 @@
             return '<tr>' +
                 '<td class="row-item">' + UI.esc(item.group) + '</td>' +
                 '<td class="row-item">' + UI.esc(item.label) + '</td>' +
-                '<td class="row-item num">' + UI.esc(item.value) + '</td>' +
-                '<td class="row-item num">' + (item.sum ? UI.esc(UI.formatNumber(item.sum, 0)) : '—') + '</td>' +
+                '<td class="row-item num" x:num="' + numAttr(item) + '">' + UI.esc(displayValue(item)) + '</td>' +
+                '<td class="row-item">' + UI.esc(item.money ? '' : item.unit) + '</td>' +
+                '<td class="row-item num"' + ((item.money || item.sum) ? ' x:num="' + Math.round(item.money ? item.value : item.sum) + '"' : '') + '>' +
+                ((item.money || item.sum) ? UI.esc(UI.formatNumber(item.money ? item.value : item.sum, 0)) : '—') + '</td>' +
                 '</tr>';
         }).join('');
 
+        var now = new Date();
         var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
-            '<head><meta charset="utf-8"><style>td,th{font-family:Calibri,Arial,sans-serif;font-size:11pt;}' +
+            '<head><meta charset="utf-8">' +
+            '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>' +
+            '<x:Name>Смета</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>' +
+            '</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
+            '<style>td,th{font-family:Calibri,Arial,sans-serif;font-size:11pt;}' +
             '.th-header{background:#2563eb;color:#fff;font-weight:bold;border:1px solid #1d4ed8;padding:6px 10px;text-align:left;}' +
             '.row-item{border:0.5pt solid #cbd5e1;padding:5px 8px;}.num{text-align:right;}' +
             '.total-row{background:#ecfdf5;font-weight:bold;border:1.5pt solid #059669;}</style></head><body>' +
             '<h2>' + UI.esc(calc.summaryTitle) + '</h2>' +
-            '<p><b>Дата расчёта:</b> ' + UI.esc(new Date().toLocaleDateString('ru-RU')) + '</p>' +
-            '<table border="1" style="border-collapse:collapse;"><thead><tr>' +
+            '<p><b>Дата расчёта:</b> ' + UI.esc(now.toLocaleDateString('ru-RU')) + ' ' +
+            UI.esc(now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })) + '</p>' +
+            '<table border="1" style="border-collapse:collapse;"><colgroup><col style="width:150px;"><col style="width:300px;">' +
+            '<col style="width:110px;"><col style="width:80px;"><col style="width:130px;"></colgroup>' +
+            '<thead><tr>' +
             '<th class="th-header">Раздел</th><th class="th-header">Показатель</th>' +
-            '<th class="th-header num">Количество</th><th class="th-header num">Сумма, ₽</th>' +
+            '<th class="th-header num">Количество</th><th class="th-header">Ед. изм.</th>' +
+            '<th class="th-header num">Сумма, ₽</th>' +
             '</tr></thead><tbody>' + rows +
-            '<tr class="total-row"><td colspan="3" style="text-align:right;">ИТОГО:</td>' +
-            '<td class="num">' + (result.total > 0 ? UI.esc(UI.formatNumber(result.total, 0)) + ' ₽' : '—') + '</td></tr>' +
-            '</tbody></table><p>Расчёт выполнен сервисом Kevloro (kevloro.ru).</p></body></html>';
+            '<tr class="total-row"><td colspan="4" style="text-align:right;">ИТОГО:</td>' +
+            '<td class="num"' + (result.total > 0 ? ' x:num="' + Math.round(result.total) + '"' : '') + '>' +
+            (result.total > 0 ? UI.esc(UI.formatNumber(result.total, 0)) + ' ₽' : '—') + '</td></tr>' +
+            '</tbody></table><p>Расчёт выполнен сервисом Kevloro (kevloro.ru). Сумма ориентировочная.</p></body></html>';
 
         UI.downloadBlob(html, UI.safeFileName(calc.fileBase) + '.xls', 'application/vnd.ms-excel;charset=utf-8');
         UI.track('export_excel');
@@ -257,13 +291,14 @@
     }
 
     function exportCsv() {
-        var lines = [['Раздел', 'Показатель', 'Количество', 'Сумма, ₽'].join(';')];
+        var lines = [['Раздел', 'Показатель', 'Значение', 'Ед. изм.', 'Сумма, ₽'].join(';')];
         collectRows().forEach(function (item) {
-            lines.push([item.group, item.label, item.value, item.sum ? Math.round(item.sum) : ''].map(function (cell) {
+            lines.push([item.group, item.label, item.money ? '' : plainValue(item), item.money ? '' : item.unit,
+                item.money ? Math.round(item.value) : (item.sum ? Math.round(item.sum) : '')].map(function (cell) {
                 return '"' + String(cell).replace(/"/g, '""') + '"';
             }).join(';'));
         });
-        lines.push(['ИТОГО', '', '', Math.round(result.total || 0)].join(';'));
+        lines.push(['ИТОГО', '', '', '', result.total > 0 ? Math.round(result.total) : 0].join(';'));
         UI.downloadBlob('\uFEFF' + lines.join('\r\n'), UI.safeFileName(calc.fileBase) + '.csv', 'text/csv;charset=utf-8');
         UI.track('export_csv');
         UI.toast('Файл CSV сохранён.');
