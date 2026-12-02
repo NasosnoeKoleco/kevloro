@@ -2127,3 +2127,28 @@ select {
 .ad-slot-inner .mrg-tag {
     flex: none;
 }
+
+/* Финальное состояние рекламного блока: обнимает креатив и стоит по центру.
+   Идёт последним, чтобы не спорить с состоянием загрузки. */
+.ad-slot[data-ad-filled="1"] .ad-slot-inner,
+.ad-slot[data-ad-filled="1"][data-active="1"] .ad-slot-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+}
+
+.ad-slot[data-ad-filled="1"] .ad-label {
+    display: none;
+}
+
+.ad-slot[data-ad-filled="1"] {
+    margin: 18px 0;
+}
