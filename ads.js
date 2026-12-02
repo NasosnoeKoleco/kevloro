@@ -15,27 +15,8 @@
     var CONFIG = window.KEVLORO_ADS_CONFIG || { enabled: false };
     var slots = document.querySelectorAll('.ad-slot');
 
-    // Режимы для проверки на боевых блоках:
-    //   ?ads=debug — показать все места сразу, писать статусы в консоль, не скрывать пустые
-    //   ?ads=off   — полностью выключить рекламу (для скриншотов и замеров)
-    var QUERY = window.location.search || '';
-    var DEBUG = /[?&]ads=debug(&|$)/.test(QUERY);
-    var DISABLED = /[?&]ads=off(&|$)/.test(QUERY);
-
-    if (!slots.length || !CONFIG.enabled || DISABLED) {
+    if (!slots.length || !CONFIG.enabled) {
         return;
-    }
-
-    if (DEBUG) {
-        document.documentElement.setAttribute('data-ads-debug', '1');
-        console.info('[ads] отладка включена, слотов:', slots.length);
-    }
-
-    function log(level, message, data) {
-        if (!DEBUG) {
-            return;
-        }
-        (console[level] || console.log)('[ads] ' + message, data || '');
     }
 
     // Сеть может отвечать медленно на первом показе: не сворачиваем раньше 12 с
@@ -114,10 +95,6 @@
             revealed = true;
             slot.hidden = false;
             slot.setAttribute('data-ad-filled', '1');
-            log('info', 'креатив показан: ' + slot.getAttribute('data-ad'), {
-                width: tag.offsetWidth,
-                height: tag.offsetHeight
-            });
         }
 
         function retry() {
@@ -160,10 +137,7 @@
                 return;
             }
             collapsed = true;
-            if (!DEBUG) {
-                slot.hidden = true;
-            }
-            log('warn', 'пустой ответ сети: ' + slot.getAttribute('data-ad'));
+            slot.hidden = true;
         }, FILL_TIMEOUT);
 
         // Совсем сдаёмся через минуту
@@ -232,7 +206,7 @@
         }
     };
 
-    if (DEBUG || !('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window)) {
         slots.forEach(activate);
         return;
     }
