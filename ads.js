@@ -20,7 +20,7 @@
     }
 
     // Сеть может отвечать медленно на первом показе: не сворачиваем раньше 12 с
-    var FILL_TIMEOUT = 12000;
+    var FILL_TIMEOUT = 8000;
     var GIVE_UP = 60000;
 
     function slotConfig(name) {
@@ -127,8 +127,8 @@
         });
         observer.observe(tag, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'width', 'height'] });
 
-        window.setTimeout(retry, 4000);
-        window.setTimeout(retry, 9000);
+        window.setTimeout(retry, 3000);
+        window.setTimeout(retry, 6000);
 
         // Сворачиваем пустое место, но продолжаем ждать креатив в фоне
         window.setTimeout(function () {

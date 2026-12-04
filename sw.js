@@ -6,7 +6,7 @@
  * а без интернета калькулятор продолжает работать.
  */
 
-var CACHE_VERSION = 'kevloro-v14';
+var CACHE_VERSION = 'kevloro-v15';
 var NETWORK_TIMEOUT = 3000;
 
 var PRECACHE = [
@@ -19,11 +19,22 @@ var PRECACHE = [
     '/kraska/',
     '/styazhka/',
     '/kalkulyatory/',
+    '/igra/',
     '/gipsokarton/',
     '/shtukaturka/',
     '/teplyy-pol/',
     '/podlozhka/',
     '/blog/',
+    '/blog/styazhka-skolko-sohnet/',
+    '/blog/nalivnoy-pol-ili-styazhka/',
+    '/blog/laminat-elochkoy/',
+    '/blog/kakoy-laminat-pod-teplyy-pol/',
+    '/blog/kley-dlya-keramogranita/',
+    '/blog/skolko-stoit-remont-pola/',
+    '/blog/gidroizolyatsiya-pola-v-vannoy/',
+    '/blog/oboi-s-podgonom-risunka/',
+    '/blog/shtukaturka-ili-shpaklevka/',
+    '/blog/plitka-na-teplyy-pol/',
     '/blog/skolko-plitki-v-vannuyu/',
     '/blog/kak-vyrovnyat-pol-pod-laminat/',
     '/blog/plintus-s-kabel-kanalom/',

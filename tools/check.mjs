@@ -63,7 +63,8 @@ const ENGINE_PAGES = [
 ];
 
 const CONTENT_PAGES = [
-    { file: 'kalkulyatory/index.html', url: 'https://kevloro.ru/kalkulyatory/' }
+    { file: 'kalkulyatory/index.html', url: 'https://kevloro.ru/kalkulyatory/' },
+    { file: 'igra/index.html', url: 'https://kevloro.ru/igra/' }
 ];
 
 
@@ -88,7 +89,17 @@ const BLOG_PAGES = [
     { file: 'blog/shtukaturka-rashod-na-m2/index.html', url: 'https://kevloro.ru/blog/shtukaturka-rashod-na-m2/' },
     { file: 'blog/teplyy-pol-kabel-ili-mat/index.html', url: 'https://kevloro.ru/blog/teplyy-pol-kabel-ili-mat/' },
     { file: 'blog/laminat-na-staryy-pol/index.html', url: 'https://kevloro.ru/blog/laminat-na-staryy-pol/' },
-    { file: 'blog/kley-dlya-oboev-rashod/index.html', url: 'https://kevloro.ru/blog/kley-dlya-oboev-rashod/' }
+    { file: 'blog/kley-dlya-oboev-rashod/index.html', url: 'https://kevloro.ru/blog/kley-dlya-oboev-rashod/' },
+    { file: 'blog/styazhka-skolko-sohnet/index.html', url: 'https://kevloro.ru/blog/styazhka-skolko-sohnet/' },
+    { file: 'blog/nalivnoy-pol-ili-styazhka/index.html', url: 'https://kevloro.ru/blog/nalivnoy-pol-ili-styazhka/' },
+    { file: 'blog/laminat-elochkoy/index.html', url: 'https://kevloro.ru/blog/laminat-elochkoy/' },
+    { file: 'blog/kakoy-laminat-pod-teplyy-pol/index.html', url: 'https://kevloro.ru/blog/kakoy-laminat-pod-teplyy-pol/' },
+    { file: 'blog/kley-dlya-keramogranita/index.html', url: 'https://kevloro.ru/blog/kley-dlya-keramogranita/' },
+    { file: 'blog/skolko-stoit-remont-pola/index.html', url: 'https://kevloro.ru/blog/skolko-stoit-remont-pola/' },
+    { file: 'blog/gidroizolyatsiya-pola-v-vannoy/index.html', url: 'https://kevloro.ru/blog/gidroizolyatsiya-pola-v-vannoy/' },
+    { file: 'blog/oboi-s-podgonom-risunka/index.html', url: 'https://kevloro.ru/blog/oboi-s-podgonom-risunka/' },
+    { file: 'blog/shtukaturka-ili-shpaklevka/index.html', url: 'https://kevloro.ru/blog/shtukaturka-ili-shpaklevka/' },
+    { file: 'blog/plitka-na-teplyy-pol/index.html', url: 'https://kevloro.ru/blog/plitka-na-teplyy-pol/' }
 ];
 
 const ALL_PAGES = [
