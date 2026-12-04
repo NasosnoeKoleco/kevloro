@@ -2153,64 +2153,61 @@ select {
     margin: 18px 0;
 }
 
-/* Страница «перерыв» */
-.break-note {
+/* Страница игры */
+.game-hero {
     display: flex;
-    gap: 14px;
+    gap: 18px;
     align-items: flex-start;
     margin-top: 10px;
 }
 
-.break-icon {
+.game-icon {
     flex: none;
-    width: 88px;
-    height: 88px;
-    border-radius: 20px;
+    width: 128px;
+    height: 128px;
+    border-radius: 28px;
     border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
 }
 
-.break-shot {
-    display: block;
-    width: min(210px, 52%);
-    height: auto;
-    margin: 18px auto 0;
-    border-radius: 14px;
-    border: 1px solid var(--line);
-    background: var(--surface-2);
+.game-hero-text {
+    min-width: 0;
 }
 
-.break-cta {
-    margin: 16px 0 0;
-    text-align: center;
+.game-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
 }
 
-.link-arrow {
+.game-cta {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-weight: 700;
-    font-size: 0.92rem;
-    color: var(--accent);
+    justify-content: center;
     text-decoration: none;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 2px;
-}
-
-.link-arrow:hover {
-    color: var(--ink);
+    max-width: 340px;
 }
 
 @media (max-width: 640px) {
-    .break-note {
+    .game-hero {
         flex-direction: column;
         align-items: center;
         text-align: center;
     }
+
+    .game-meta {
+        justify-content: center;
+    }
+
+    .game-cta {
+        width: 100%;
+        max-width: none;
+    }
 }
 
 @media print {
-    .break-shot,
-    .break-icon {
+    .game-icon {
         display: none !important;
     }
 }
