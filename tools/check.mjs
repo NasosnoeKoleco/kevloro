@@ -487,8 +487,13 @@ for (const { file: blogFile } of articlePages) {
             if (!urls.includes(page.url)) {
                 fail(`blog/index.html: в ItemList нет ${page.url}`);
             }
+            // Карточка должна быть видна на странице, а не только в разметке
+            const relative = page.url.replace('https://kevloro.ru', '');
+            if (!hub.html.includes(`class="article-card" href="${relative}"`)) {
+                fail(`blog/index.html: нет карточки ${relative}`);
+            }
         }
-        ok(`блог: ${urls.length} статей в ItemList`);
+        ok(`блог: ${urls.length} статей в ItemList и в списке`);
     }
 }
 
