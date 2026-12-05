@@ -1,6 +1,6 @@
 /*! © 2026 kevloro.ru · защитная метка kv-7f3a91c4-2026 · все права защищены */
 /*!
- * Kevloro 2.2 — общие помощники интерфейса.
+ * Kevloro 2.2: общие помощники интерфейса.
  * Тема, офлайн-статус, установка PWA, уведомления, экспорт, аналитика.
  */
 (function () {
@@ -189,7 +189,7 @@
         // В сети статус не показываем: он ничего не сообщает пользователю.
         box.hidden = !offline;
         box.classList.toggle('is-offline', offline);
-        text.textContent = offline ? 'Нет сети — расчёт работает' : 'Нет сети';
+        text.textContent = offline ? 'Нет сети: расчёт работает' : 'Нет сети';
     }
 
     on(window, 'online', updateNetStatus);
@@ -201,7 +201,7 @@
     if ('serviceWorker' in window.navigator) {
         window.addEventListener('load', function () {
             window.navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(function (registration) {
-                registration.update().catch(function () { /* нет сети — не страшно */ });
+                registration.update().catch(function () { /* нет сети не страшно */ });
                 window.setInterval(function () {
                     registration.update().catch(function () { /* игнорируем */ });
                 }, 30 * 60 * 1000);
@@ -260,7 +260,7 @@
             });
             return;
         }
-        toast('Установка: в Chrome — меню «Установить приложение», в Safari — «Поделиться» → «На экран Домой».');
+        toast('Установка: в Chrome меню «Установить приложение», в Safari «Поделиться» → «На экран Домой».');
     });
 
     on($('pwaCloseBtn'), 'click', function () {

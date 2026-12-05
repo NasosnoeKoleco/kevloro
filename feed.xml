@@ -1,222 +1,251 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Kevloro — статьи о ремонте и расчёте материалов</title>
+    <title>Kevloro: статьи о ремонте и расчёте материалов</title>
     <link>https://kevloro.ru/blog/</link>
     <description>Расход материалов, запасы и выбор покрытий: разборы с таблицами и расчётами.</description>
     <language>ru</language>
-    <lastBuildDate>Fri, 04 Dec 2026 14:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 11:00:00 +0300</lastBuildDate>
     <atom:link href="https://kevloro.ru/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
-      <title>Сколько сохнет стяжка перед укладкой покрытия</title>
-      <link>https://kevloro.ru/blog/styazhka-skolko-sohnet/</link>
-      <guid>https://kevloro.ru/blog/styazhka-skolko-sohnet/</guid>
-      <pubDate>Fri, 04 Dec 2026 14:00:00 +0300</pubDate>
-      <description>Сроки для цементной, полусухой стяжки и наливного пола, тест плёнкой и что будет, если поторопиться.</description>
-    </item>
-    <item>
-      <title>Наливной пол или стяжка: что выбрать</title>
-      <link>https://kevloro.ru/blog/nalivnoy-pol-ili-styazhka/</link>
-      <guid>https://kevloro.ru/blog/nalivnoy-pol-ili-styazhka/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:50:00 +0300</pubDate>
-      <description>Толщина, сроки и цена: когда хватит наливного пола, а когда без стяжки не обойтись.</description>
-    </item>
-    <item>
-      <title>Укладка ламината ёлочкой: схема и расход</title>
-      <link>https://kevloro.ru/blog/laminat-elochkoy/</link>
-      <guid>https://kevloro.ru/blog/laminat-elochkoy/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:40:00 +0300</pubDate>
-      <description>Запас 15 %, левая и правая планка, пример расчёта на комнату 20 м².</description>
-    </item>
-    <item>
-      <title>Какой ламинат выбрать под тёплый пол</title>
-      <link>https://kevloro.ru/blog/kakoy-laminat-pod-teplyy-pol/</link>
-      <guid>https://kevloro.ru/blog/kakoy-laminat-pod-teplyy-pol/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:30:00 +0300</pubDate>
-      <description>Толщина 8 мм, сопротивление до 0,15 м²·К/Вт и класс 32–33 — что важно для обогрева.</description>
-    </item>
-    <item>
-      <title>Какой клей нужен для керамогранита</title>
-      <link>https://kevloro.ru/blog/kley-dlya-keramogranita/</link>
-      <guid>https://kevloro.ru/blog/kley-dlya-keramogranita/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:20:00 +0300</pubDate>
-      <description>Классы C1 и C2, расход по гребёнке и выбор для крупного формата и тёплого пола.</description>
-    </item>
-    <item>
-      <title>Сколько стоит ремонт пола в квартире</title>
-      <link>https://kevloro.ru/blog/skolko-stoit-remont-pola/</link>
-      <guid>https://kevloro.ru/blog/skolko-stoit-remont-pola/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:10:00 +0300</pubDate>
-      <description>Из чего складывается смета и на каком этапе чаще всего переплачивают.</description>
-    </item>
-    <item>
-      <title>Гидроизоляция пола в ванной: расчёт</title>
+      <title>Гидроизоляция пола в ванной: расход на м² и расчёт</title>
       <link>https://kevloro.ru/blog/gidroizolyatsiya-pola-v-vannoy/</link>
       <guid>https://kevloro.ru/blog/gidroizolyatsiya-pola-v-vannoy/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:00:00 +0300</pubDate>
-      <description>Расход 1,5–2 кг/м² на слой, два слоя, заход на стены и запас 10 %.</description>
+      <pubDate>Fri, 04 Dec 2026 11:00:00 +0300</pubDate>
+      <description>Сколько нужно гидроизоляции в ванной: расход обмазочной смеси на м², два слоя, заход на стены 15–20 см и запас 10 % для точного расчёта материалов.</description>
     </item>
+
     <item>
-      <title>Обои с подгоном рисунка: сколько рулонов</title>
+      <title>Какой ламинат под тёплый пол: толщина, класс и замок</title>
+      <link>https://kevloro.ru/blog/kakoy-laminat-pod-teplyy-pol/</link>
+      <guid>https://kevloro.ru/blog/kakoy-laminat-pod-teplyy-pol/</guid>
+      <pubDate>Fri, 04 Dec 2026 11:00:00 +0300</pubDate>
+      <description>Толщина, тепловое сопротивление и класс ламината для тёплого пола: что подходит под водяной и плёночный обогрев, а что нельзя.</description>
+    </item>
+
+    <item>
+      <title>Клей для керамогранита: класс C1/C2, расход и выбор</title>
+      <link>https://kevloro.ru/blog/kley-dlya-keramogranita/</link>
+      <guid>https://kevloro.ru/blog/kley-dlya-keramogranita/</guid>
+      <pubDate>Fri, 04 Dec 2026 11:00:00 +0300</pubDate>
+      <description>Как выбрать клей для керамогранита: класс C1 или C2, гребёнка и расход, крупный формат, тёплый пол и влажные зоны.</description>
+    </item>
+
+    <item>
+      <title>Ламинат ёлочкой: схема укладки, расход и запас 15 %</title>
+      <link>https://kevloro.ru/blog/laminat-elochkoy/</link>
+      <guid>https://kevloro.ru/blog/laminat-elochkoy/</guid>
+      <pubDate>Fri, 04 Dec 2026 11:00:00 +0300</pubDate>
+      <description>Как считать ламинат на укладку ёлочкой: запас 15 %, левая и правая планка, подрезка у стен. Пример расчёта на комнату 20 м².</description>
+    </item>
+
+    <item>
+      <title>Наливной пол или стяжка: сравнение, толщина и сроки</title>
+      <link>https://kevloro.ru/blog/nalivnoy-pol-ili-styazhka/</link>
+      <guid>https://kevloro.ru/blog/nalivnoy-pol-ili-styazhka/</guid>
+      <pubDate>Fri, 04 Dec 2026 11:00:00 +0300</pubDate>
+      <description>Чем отличается наливной пол от стяжки: толщина, сроки, цена и прочность. Когда достаточно наливного, а когда нужна стяжка.</description>
+    </item>
+
+    <item>
+      <title>Обои с подгоном рисунка: расчёт рулонов и раппорт</title>
       <link>https://kevloro.ru/blog/oboi-s-podgonom-risunka/</link>
       <guid>https://kevloro.ru/blog/oboi-s-podgonom-risunka/</guid>
-      <pubDate>Fri, 04 Dec 2026 12:50:00 +0300</pubDate>
-      <description>Как раппорт и смещение увеличивают расход и сколько рулонов добавить.</description>
+      <pubDate>Fri, 04 Dec 2026 11:00:00 +0300</pubDate>
+      <description>Как раппорт и смещение рисунка увеличивают расход обоев: формула полотен, пример на комнату и сколько рулонов добавить.</description>
     </item>
+
     <item>
-      <title>Штукатурка или шпаклёвка: в чём разница</title>
-      <link>https://kevloro.ru/blog/shtukaturka-ili-shpaklevka/</link>
-      <guid>https://kevloro.ru/blog/shtukaturka-ili-shpaklevka/</guid>
-      <pubDate>Fri, 04 Dec 2026 12:40:00 +0300</pubDate>
-      <description>Толщина слоя, задачи и расход: когда выравнивать, а когда только готовить под покраску.</description>
-    </item>
-    <item>
-      <title>Плитка на тёплый пол: клей и швы</title>
+      <title>Плитка на тёплый пол: клей, затирка и швы</title>
       <link>https://kevloro.ru/blog/plitka-na-teplyy-pol/</link>
       <guid>https://kevloro.ru/blog/plitka-na-teplyy-pol/</guid>
-      <pubDate>Fri, 04 Dec 2026 12:30:00 +0300</pubDate>
-      <description>Эластичный клей C2TE S1, шов 3–5 мм и компенсационные зазоры.</description>
+      <pubDate>Fri, 04 Dec 2026 11:00:00 +0300</pubDate>
+      <description>Какую плитку и клей выбрать для тёплого пола, какой нужен шов 3–5 мм и затирка, почему важны компенсационные зазоры у стен и по периметру комнаты.</description>
     </item>
+
     <item>
-      <title>Сколько клея нужно на 1 м² плитки</title>
-      <link>https://kevloro.ru/blog/skolko-kleya-na-plitku/</link>
-      <guid>https://kevloro.ru/blog/skolko-kleya-na-plitku/</guid>
-      <pubDate>Sat, 21 Nov 2026 19:00:00 +0300</pubDate>
-      <description>Расход клея по гребёнке шпателя, формула расчёта мешков на комнату и запас, который стоит заложить.</description>
+      <title>Штукатурка или шпаклёвка: разница, толщина и расход</title>
+      <link>https://kevloro.ru/blog/shtukaturka-ili-shpaklevka/</link>
+      <guid>https://kevloro.ru/blog/shtukaturka-ili-shpaklevka/</guid>
+      <pubDate>Fri, 04 Dec 2026 11:00:00 +0300</pubDate>
+      <description>Чем отличается штукатурка от шпаклёвки: толщина слоя, задачи, расход и порядок работ. Когда нужна штукатурка, а когда хватит шпаклёвки.</description>
     </item>
+
     <item>
-      <title>Какой запас ламината нужен при укладке</title>
-      <link>https://kevloro.ru/blog/zapas-laminata-pri-ukladke/</link>
-      <guid>https://kevloro.ru/blog/zapas-laminata-pri-ukladke/</guid>
-      <pubDate>Sat, 21 Nov 2026 18:50:00 +0300</pubDate>
-      <description>5 % для прямой укладки, 10 % для диагонали, 15 % для «ёлочки» — и почему запас нужен не только на подрезку.</description>
+      <title>Сколько стоит ремонт пола: из чего складывается смета</title>
+      <link>https://kevloro.ru/blog/skolko-stoit-remont-pola/</link>
+      <guid>https://kevloro.ru/blog/skolko-stoit-remont-pola/</guid>
+      <pubDate>Fri, 04 Dec 2026 11:00:00 +0300</pubDate>
+      <description>Из чего складывается стоимость ремонта пола: демонтаж, стяжка, покрытие, плинтус и работа. Доли затрат и как считать материалы.</description>
     </item>
+
     <item>
-      <title>Как рассчитать обои на комнату</title>
-      <link>https://kevloro.ru/blog/kak-rasschitat-oboi/</link>
-      <guid>https://kevloro.ru/blog/kak-rasschitat-oboi/</guid>
-      <pubDate>Sat, 21 Nov 2026 18:40:00 +0300</pubDate>
-      <description>Периметр, площадь стен, раппорт и полотна в рулоне: почему при высоком потолке рулонов нужно больше.</description>
+      <title>Сколько сохнет стяжка: сроки для ламината, плитки и SPC</title>
+      <link>https://kevloro.ru/blog/styazhka-skolko-sohnet/</link>
+      <guid>https://kevloro.ru/blog/styazhka-skolko-sohnet/</guid>
+      <pubDate>Fri, 04 Dec 2026 11:00:00 +0300</pubDate>
+      <description>Сроки схватывания и полного высыхания стяжки: цементная, полусухая, наливной пол. Через сколько дней можно класть ламинат, плитку и кварцвинил.</description>
     </item>
+
     <item>
-      <title>Сколько краски нужно на стену</title>
-      <link>https://kevloro.ru/blog/skolko-kraski-na-stenu/</link>
-      <guid>https://kevloro.ru/blog/skolko-kraski-na-stenu/</guid>
-      <pubDate>Sat, 21 Nov 2026 18:30:00 +0300</pubDate>
-      <description>Литры на слой по типу краски, число слоёв, банки и грунтовка — с примером на 40 м².</description>
-    </item>
-    <item>
-      <title>Расход смеси на стяжку</title>
-      <link>https://kevloro.ru/blog/rashod-smesi-na-styazhku/</link>
-      <guid>https://kevloro.ru/blog/rashod-smesi-na-styazhku/</guid>
-      <pubDate>Sat, 21 Nov 2026 18:20:00 +0300</pubDate>
-      <description>Пескобетон, ЦПС и наливной пол: кг на м², вода для затворения и мешки на 20 м².</description>
-    </item>
-    <item>
-      <title>Тёплый пол под ламинат и SPC</title>
-      <link>https://kevloro.ru/blog/teplyy-pol-pod-laminat/</link>
-      <guid>https://kevloro.ru/blog/teplyy-pol-pod-laminat/</guid>
-      <pubDate>Sat, 21 Nov 2026 18:10:00 +0300</pubDate>
-      <description>Температурные ограничения, термосопротивление и почему мягкая подложка всё портит.</description>
-    </item>
-    <item>
-      <title>Ламинат или SPC: что выбрать</title>
-      <link>https://kevloro.ru/blog/laminat-ili-spc/</link>
-      <guid>https://kevloro.ru/blog/laminat-ili-spc/</guid>
-      <pubDate>Sat, 21 Nov 2026 18:00:00 +0300</pubDate>
-      <description>Основа, влагостойкость, тёплый пол, шум и цена — сравнение без категоричных советов.</description>
-    </item>
-    <item>
-      <title>Какую подложку выбрать под ламинат</title>
-      <link>https://kevloro.ru/blog/podlozhka-pod-laminat/</link>
-      <guid>https://kevloro.ru/blog/podlozhka-pod-laminat/</guid>
-      <pubDate>Sat, 21 Nov 2026 17:50:00 +0300</pubDate>
-      <description>XPS, пробка, полиэтилен и жёсткая подложка для SPC — что и где уместно.</description>
-    </item>
-    <item>
-      <title>Плитка или керамогранит</title>
-      <link>https://kevloro.ru/blog/plitka-ili-keramogranit/</link>
-      <guid>https://kevloro.ru/blog/plitka-ili-keramogranit/</guid>
-      <pubDate>Sat, 21 Nov 2026 17:40:00 +0300</pubDate>
-      <description>Состав, водопоглощение, прочность и цена — где что уместно и как это влияет на расход клея.</description>
-    </item>
-    <item>
-      <title>Как рассчитать плинтус, углы и заглушки</title>
-      <link>https://kevloro.ru/blog/kak-rasschitat-plintus/</link>
-      <guid>https://kevloro.ru/blog/kak-rasschitat-plintus/</guid>
-      <pubDate>Sat, 21 Nov 2026 17:30:00 +0300</pubDate>
-      <description>Чистый периметр, запас 5 %, длина планки, углы и порожки — с примером на комнату 5 × 3 м.</description>
-    </item>
-    <item>
-      <title>Сколько плитки нужно в ванную</title>
-      <link>https://kevloro.ru/blog/skolko-plitki-v-vannuyu/</link>
-      <guid>https://kevloro.ru/blog/skolko-plitki-v-vannuyu/</guid>
-      <pubDate>Sat, 21 Nov 2026 17:00:00 +0300</pubDate>
-      <description>Площадь стен и пола, запас на подрезку и упаковки для типовой ванной.</description>
-    </item>
-    <item>
-      <title>Как выровнять пол под ламинат</title>
-      <link>https://kevloro.ru/blog/kak-vyrovnyat-pol-pod-laminat/</link>
-      <guid>https://kevloro.ru/blog/kak-vyrovnyat-pol-pod-laminat/</guid>
-      <pubDate>Sat, 21 Nov 2026 16:00:00 +0300</pubDate>
-      <description>Допустимые перепады, стяжка, фанера и почему подложка не спасает.</description>
-    </item>
-    <item>
-      <title>Плинтус с кабель-каналом</title>
-      <link>https://kevloro.ru/blog/plintus-s-kabel-kanalom/</link>
-      <guid>https://kevloro.ru/blog/plintus-s-kabel-kanalom/</guid>
-      <pubDate>Sat, 21 Nov 2026 15:00:00 +0300</pubDate>
-      <description>Размеры канала, материалы и расчёт планок с углами и заглушками.</description>
-    </item>
-    <item>
-      <title>Порожек между комнатами</title>
-      <link>https://kevloro.ru/blog/porozhek-mezhdu-komnatami/</link>
-      <guid>https://kevloro.ru/blog/porozhek-mezhdu-komnatami/</guid>
-      <pubDate>Sat, 21 Nov 2026 14:00:00 +0300</pubDate>
-      <description>Виды порожков, деформационные швы и расчёт количества.</description>
-    </item>
-    <item>
-      <title>Укладка плитки по диагонали</title>
-      <link>https://kevloro.ru/blog/plitka-po-diagonali/</link>
-      <guid>https://kevloro.ru/blog/plitka-po-diagonali/</guid>
-      <pubDate>Sat, 21 Nov 2026 13:00:00 +0300</pubDate>
-      <description>Почему запас 10 %, как считать упаковки и что с раскладкой.</description>
-    </item>
-    <item>
-      <title>Как рассчитать гипсокартон</title>
+      <title>Как рассчитать гипсокартон на стену: листы, профиль</title>
       <link>https://kevloro.ru/blog/kak-rasschitat-gipsokarton/</link>
       <guid>https://kevloro.ru/blog/kak-rasschitat-gipsokarton/</guid>
-      <pubDate>Sat, 21 Nov 2026 12:00:00 +0300</pubDate>
-      <description>Листы, шаг стоек, профиль, подвесы и саморезы на стену.</description>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Расчёт гипсокартона на стену: площадь обшивки, листы 3,0 / 3,6 / 2,16 м², запас 5–15 %, шаг стоек 60 и 40 см, профиль CD и UD, подвесы и крепёж.</description>
     </item>
+
     <item>
-      <title>Расход штукатурки на 1 м²</title>
+      <title>Как рассчитать обои на комнату: полотна, рулоны, раппорт</title>
+      <link>https://kevloro.ru/blog/kak-rasschitat-oboi/</link>
+      <guid>https://kevloro.ru/blog/kak-rasschitat-oboi/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Как рассчитать обои на комнату: периметр, площадь стен, полотна и рулоны. Пример 5 × 4 м при потолке 2,7 м: 34 полотна, 12 рулонов и 3 пачки клея.</description>
+    </item>
+
+    <item>
+      <title>Как рассчитать плинтус, углы и заглушки: формула и пример</title>
+      <link>https://kevloro.ru/blog/kak-rasschitat-plintus/</link>
+      <guid>https://kevloro.ru/blog/kak-rasschitat-plintus/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Как посчитать плинтус по периметру: вычитаем дверные проёмы, добавляем 5 %, выбираем планку 2,0–2,5 м и фурнитуру. Пример комнаты 5 × 3 м.</description>
+    </item>
+
+    <item>
+      <title>Как выровнять пол под ламинат: перепад 2 мм на 2 м</title>
+      <link>https://kevloro.ru/blog/kak-vyrovnyat-pol-pod-laminat/</link>
+      <guid>https://kevloro.ru/blog/kak-vyrovnyat-pol-pod-laminat/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Допустимый перепад под ламинат: 2 мм на 2 м. Как выровнять пол: наливная стяжка, сухая засыпка, фанера или ОСП, расчёт смеси 1,6–2,0 кг/м² на 1 мм и частичный ремонт.</description>
+    </item>
+
+    <item>
+      <title>Сколько клея для обоев нужно: расход по типам и рулонам</title>
+      <link>https://kevloro.ru/blog/kley-dlya-oboev-rashod/</link>
+      <guid>https://kevloro.ru/blog/kley-dlya-oboev-rashod/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Сколько клея нужно на рулон обоев: нормы для бумажных, виниловых и флизелиновых, расчёт пачек по площади и по рулонам, ошибки и нужный запас.</description>
+    </item>
+
+    <item>
+      <title>Ламинат или SPC: что выбрать для квартиры</title>
+      <link>https://kevloro.ru/blog/laminat-ili-spc/</link>
+      <guid>https://kevloro.ru/blog/laminat-ili-spc/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Сравниваем ламинат и SPC: основа, влагостойкость, стабильность, тёплый пол, шум, толщина, цена и ремонт. Таблица и вывод, где какое покрытие уместно.</description>
+    </item>
+
+    <item>
+      <title>Ламинат на старое покрытие: можно ли класть и когда нельзя</title>
+      <link>https://kevloro.ru/blog/laminat-na-staryy-pol/</link>
+      <guid>https://kevloro.ru/blog/laminat-na-staryy-pol/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Можно ли класть ламинат на старую плитку, линолеум или ДВП: перепад 2 мм на 2 м, проверка плоскости, высота порогов, подложка и когда проще демонтировать.</description>
+    </item>
+
+    <item>
+      <title>Плинтус с кабель-каналом: как выбрать и посчитать</title>
+      <link>https://kevloro.ru/blog/plintus-s-kabel-kanalom/</link>
+      <guid>https://kevloro.ru/blog/plintus-s-kabel-kanalom/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Плинтус с кабель-каналом: зачем нужен, какие бывают размеры канала и материалы, как его ставить на ламинат и SPC и как посчитать планки, углы и заглушки.</description>
+    </item>
+
+    <item>
+      <title>Плитка или керамогранит: разница и что выбрать</title>
+      <link>https://kevloro.ru/blog/plitka-ili-keramogranit/</link>
+      <guid>https://kevloro.ru/blog/plitka-ili-keramogranit/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Чем керамогранит отличается от плитки: водопоглощение, прочность, морозостойкость, вес и цена. Таблица сравнения и выбор для пола, стен, санузла и улицы.</description>
+    </item>
+
+    <item>
+      <title>Укладка плитки по диагонали: запас и расчёт</title>
+      <link>https://kevloro.ru/blog/plitka-po-diagonali/</link>
+      <guid>https://kevloro.ru/blog/plitka-po-diagonali/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Диагональная укладка плитки: почему нужен запас 10 %, как посчитать упаковки на 12 м², что с клеем и затиркой и когда диагональ уместна.</description>
+    </item>
+
+    <item>
+      <title>Какую подложку выбрать под ламинат и SPC</title>
+      <link>https://kevloro.ru/blog/podlozhka-pod-laminat/</link>
+      <guid>https://kevloro.ru/blog/podlozhka-pod-laminat/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Подложка под ламинат толщиной 2–3 мм, под SPC жёсткая 1–1,5 мм от 300 кПа. Виды, толщина, типичные ошибки и расчёт рулонов по 10 м² с запасом 5 %.</description>
+    </item>
+
+    <item>
+      <title>Порожек между комнатами: виды и расчёт</title>
+      <link>https://kevloro.ru/blog/porozhek-mezhdu-komnatami/</link>
+      <guid>https://kevloro.ru/blog/porozhek-mezhdu-komnatami/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Зачем нужен порожек между комнатами, какие бывают виды и высоты, как посчитать количество и длину и что делать при перепаде высот между покрытиями.</description>
+    </item>
+
+    <item>
+      <title>Расход смеси на стяжку: сколько мешков на м²</title>
+      <link>https://kevloro.ru/blog/rashod-smesi-na-styazhku/</link>
+      <guid>https://kevloro.ru/blog/rashod-smesi-na-styazhku/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Норма пескобетона 2,0 кг/м² на 1 мм, ЦПС 1,8, наливного пола 1,6. Как посчитать мешки на 20 м² при слое 50 мм, сколько нужно воды и зачем грунт 0,25 л/м².</description>
+    </item>
+
+    <item>
+      <title>Расход штукатурки на 1 м²: нормы и расчёт мешков</title>
       <link>https://kevloro.ru/blog/shtukaturka-rashod-na-m2/</link>
       <guid>https://kevloro.ru/blog/shtukaturka-rashod-na-m2/</guid>
       <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
-      <description>Нормы по типам смеси и расчёт мешков по средней толщине.</description>
+      <description>Нормы расхода штукатурки при слое 10 мм: гипсовая 9 кг/м², цементная 16, декоративная 3. Как посчитать мешки, воду и грунтовку на свою площадь.</description>
     </item>
+
     <item>
-      <title>Тёплый пол: кабель или мат</title>
+      <title>Сколько клея нужно на 1 м² плитки: таблица и расчёт</title>
+      <link>https://kevloro.ru/blog/skolko-kleya-na-plitku/</link>
+      <guid>https://kevloro.ru/blog/skolko-kleya-na-plitku/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Расход плиточного клея по гребёнке шпателя: для 6 мм это 3 кг/м², для 8 мм 4 кг/м², для 10 мм 5 кг/м². Как посчитать мешки на комнату и какой запас брать.</description>
+    </item>
+
+    <item>
+      <title>Сколько краски нужно на стену: расчёт по площади</title>
+      <link>https://kevloro.ru/blog/skolko-kraski-na-stenu/</link>
+      <guid>https://kevloro.ru/blog/skolko-kraski-na-stenu/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Расход краски 0,10–0,15 л/м² на слой: как посчитать площадь стен, зачем нужны два слоя, сколько банок купить на 40 м² и как учесть грунт 0,1 л/м².</description>
+    </item>
+
+    <item>
+      <title>Сколько плитки нужно в ванную: расчёт по стенам и полу</title>
+      <link>https://kevloro.ru/blog/skolko-plitki-v-vannuyu/</link>
+      <guid>https://kevloro.ru/blog/skolko-plitki-v-vannuyu/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Расчёт плитки в ванную 1,7 × 1,5 × 2,7 м: пол 2,55 м², стены 15,7 м², запас 10 % и 5 %, упаковки, клей и затирка. Формулы и пример.</description>
+    </item>
+
+    <item>
+      <title>Тёплый пол: кабель или мат. Что выбрать</title>
       <link>https://kevloro.ru/blog/teplyy-pol-kabel-ili-mat/</link>
       <guid>https://kevloro.ru/blog/teplyy-pol-kabel-ili-mat/</guid>
-      <pubDate>Sat, 21 Nov 2026 10:00:00 +0300</pubDate>
-      <description>Мощность, ток, длина кабеля и выбор системы под покрытие.</description>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Мат 150 Вт/м² или кабель с шагом 10–15 см: как посчитать мощность, ток и длину кабеля, когда нужен отдельный автомат. Выбор для плитки и ламината.</description>
     </item>
+
     <item>
-      <title>Ламинат на старое покрытие</title>
-      <link>https://kevloro.ru/blog/laminat-na-staryy-pol/</link>
-      <guid>https://kevloro.ru/blog/laminat-na-staryy-pol/</guid>
-      <pubDate>Sat, 21 Nov 2026 9:00:00 +0300</pubDate>
-      <description>Когда можно класть на плитку или линолеум, а когда нужен демонтаж.</description>
+      <title>Тёплый пол под ламинат и SPC: можно ли и как</title>
+      <link>https://kevloro.ru/blog/teplyy-pol-pod-laminat/</link>
+      <guid>https://kevloro.ru/blog/teplyy-pol-pod-laminat/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Можно ли класть ламинат и SPC на тёплый пол: пределы +27 °C и +28 °C, термосопротивление 0,15 м²·К/Вт, перфорированная подложка и время прогрева.</description>
     </item>
+
     <item>
-      <title>Сколько клея для обоев нужно</title>
-      <link>https://kevloro.ru/blog/kley-dlya-oboev-rashod/</link>
-      <guid>https://kevloro.ru/blog/kley-dlya-oboev-rashod/</guid>
-      <pubDate>Sat, 21 Nov 2026 8:00:00 +0300</pubDate>
-      <description>Расход по типам обоев и клея, как не купить лишнего.</description>
+      <title>Запас ламината при укладке: 5, 10 или 15 % и как считать</title>
+      <link>https://kevloro.ru/blog/zapas-laminata-pri-ukladke/</link>
+      <guid>https://kevloro.ru/blog/zapas-laminata-pri-ukladke/</guid>
+      <pubDate>Sat, 21 Nov 2026 11:00:00 +0300</pubDate>
+      <description>Запас ламината: 5 % при прямой укладке, 10 % по диагонали, 15 % для «ёлочки». Как посчитать пачки на комнату 20 м² и сколько стоит переплата.</description>
     </item>
   </channel>
 </rss>

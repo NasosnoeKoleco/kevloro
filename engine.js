@@ -1,6 +1,6 @@
 /*! © 2026 kevloro.ru · защитная метка kv-7f3a91c4-2026 · все права защищены */
 /*!
- * Kevloro 2.2 — универсальный движок калькуляторов.
+ * Kevloro 2.2: универсальный движок калькуляторов.
  *
  * Берёт описание из calculators.js, рисует форму и результаты,
  * сохраняет черновик, собирает ссылку, CSV/Excel и печать.
@@ -240,7 +240,7 @@
         var lines = [calc.summaryTitle];
         collectRows().forEach(function (item) {
             lines.push('• ' + item.label + ': ' + displayValue(item) + (item.unit ? ' ' + item.unit : '') +
-                (item.sum ? ' — ' + UI.formatMoney(item.sum) : ''));
+                (item.sum ? ', ' + UI.formatMoney(item.sum) : ''));
         });
         if (result.total > 0) {
             lines.push('Итого: ' + UI.formatMoney(result.total));
@@ -257,7 +257,7 @@
                 '<td class="row-item num" x:num="' + numAttr(item) + '">' + UI.esc(displayValue(item)) + '</td>' +
                 '<td class="row-item">' + UI.esc(item.money ? '' : item.unit) + '</td>' +
                 '<td class="row-item num"' + ((item.money || item.sum) ? ' x:num="' + Math.round(item.money ? item.value : item.sum) + '"' : '') + '>' +
-                ((item.money || item.sum) ? UI.esc(UI.formatNumber(item.money ? item.value : item.sum, 0)) : '—') + '</td>' +
+                ((item.money || item.sum) ? UI.esc(UI.formatNumber(item.money ? item.value : item.sum, 0)) : '') + '</td>' +
                 '</tr>';
         }).join('');
 
@@ -283,7 +283,7 @@
             '</tr></thead><tbody>' + rows +
             '<tr class="total-row"><td colspan="4" style="text-align:right;">ИТОГО:</td>' +
             '<td class="num"' + (result.total > 0 ? ' x:num="' + Math.round(result.total) + '"' : '') + '>' +
-            (result.total > 0 ? UI.esc(UI.formatNumber(result.total, 0)) + ' ₽' : '—') + '</td></tr>' +
+            (result.total > 0 ? UI.esc(UI.formatNumber(result.total, 0)) + ' ₽' : '') + '</td></tr>' +
             '</tbody></table><p>Расчёт выполнен сервисом Kevloro (kevloro.ru). Сумма ориентировочная.</p></body></html>';
 
         UI.downloadBlob(html, UI.safeFileName(calc.fileBase) + '.xls', 'application/vnd.ms-excel;charset=utf-8');
@@ -327,7 +327,7 @@
             UI.toast('Расчёт загружен из ссылки.');
             return true;
         } catch (error) {
-            UI.toast('Ссылка повреждена — не удалось загрузить расчёт.');
+            UI.toast('Ссылка повреждена: не удалось загрузить расчёт.');
             return false;
         }
     }
@@ -372,7 +372,7 @@
     UI.on(UI.$('shareLinkBtn'), 'click', function () {
         var url = buildShareLink();
         if (url.length > 8000) {
-            UI.toast('Слишком много данных для ссылки — используйте CSV или Excel.');
+            UI.toast('Слишком много данных для ссылки: используйте CSV или Excel.');
             return;
         }
         UI.copyText(url, 'Ссылка на расчёт скопирована.');

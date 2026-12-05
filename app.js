@@ -1,9 +1,9 @@
 /*! © 2026 kevloro.ru · защитная метка kv-7f3a91c4-2026 · все права защищены */
 /*!
- * Kevloro 2.0 — интерфейс калькулятора.
+ * Kevloro 2.0: интерфейс калькулятора.
  *
  * Один файл на все страницы: страница определяется атрибутом
- * <body data-page-mode="index|laminat|spc">. Расчётная логика — в core.js.
+ * <body data-page-mode="index|laminat|spc">. Расчётная логика лежит в core.js.
  */
 (function () {
     'use strict';
@@ -204,7 +204,7 @@
         // В сети статус не показываем: он ничего не сообщает пользователю.
         box.hidden = !offline;
         box.classList.toggle('is-offline', offline);
-        text.textContent = offline ? 'Нет сети — расчёт работает' : 'Нет сети';
+        text.textContent = offline ? 'Нет сети: расчёт работает' : 'Нет сети';
     }
 
     on(window, 'online', updateNetStatus);
@@ -645,7 +645,7 @@
 
         setText('resTotalNetArea', formatNumber(model.netArea, 2) + ' м²');
         setText('resTotalGrossArea', formatNumber(model.grossArea, 2) + ' м²');
-        setText('resPacks', model.packAreaKnown ? model.packs + ' упак.' : '— укажите площадь пачки');
+        setText('resPacks', model.packAreaKnown ? model.packs + ' упак.' : 'укажите площадь пачки');
         setText('resBoughtArea', formatNumber(model.boughtArea, 2) + ' м²');
         setText('resUnderlay', model.underlayRolls + ' рул. (' + formatNumber(model.underlayAreaTotal, 1) + ' м²)');
         setText('resPerimeter', formatNumber(model.cleanPerimeter, 1) + ' м');
@@ -751,7 +751,7 @@
             toast('Смета загружена из ссылки.');
             return true;
         } catch (error) {
-            toast('Ссылка повреждена — не удалось загрузить смету.');
+            toast('Ссылка повреждена: не удалось загрузить смету.');
             return false;
         }
     }
@@ -811,7 +811,7 @@
             meta.className = 'project-item-meta';
             var date = new Date(project.savedAt);
             var roomsCount = project.state && Array.isArray(project.state.rooms) ? project.state.rooms.length : 0;
-            meta.textContent = (Number.isFinite(date.getTime()) ? date.toLocaleDateString('ru-RU') : '—') + ' · помещений: ' + roomsCount;
+            meta.textContent = (Number.isFinite(date.getTime()) ? date.toLocaleDateString('ru-RU') : 'нет даты') + ' · помещений: ' + roomsCount;
             info.appendChild(name);
             info.appendChild(meta);
 
@@ -923,7 +923,7 @@
     on($('shareLinkBtn'), 'click', function () {
         var url = buildShareLink();
         if (url.length > 8000) {
-            toast('Слишком много помещений для ссылки — уменьшите смету или используйте экспорт.');
+            toast('Слишком много помещений для ссылки: уменьшите смету или используйте экспорт.');
             return;
         }
         copyText(url);
@@ -990,7 +990,7 @@
                 '<td class="row-item num" x:num="' + row.num + '">' + esc(row.qty) + '</td>' +
                 '<td class="row-item">' + esc(row.unit) + '</td>' +
                 '<td class="row-item num"' + (sum === null ? '' : ' x:num="' + Math.round(sum) + '"') + '>' +
-                (sum === null ? '—' : esc(formatNumber(sum, 0))) + '</td>' +
+                (sum === null ? '' : esc(formatNumber(sum, 0))) + '</td>' +
             '</tr>';
         }).join('');
 
@@ -1015,13 +1015,13 @@
             '<h2>' + esc(PAGE_CONFIG.exportTitle) + '</h2>' +
             (model.state.clientInfo ? '<p><b>Объект / Заказчик:</b> ' + esc(model.state.clientInfo) + '</p>' : '') +
             '<p><b>Дата расчёта:</b> ' + esc(new Date().toLocaleDateString('ru-RU')) + ' ' + esc(new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })) + '</p>' +
-            (model.state.hasHeating ? '<p style="color:#b45309;"><b>Внимание:</b> предусмотрен тёплый пол — нужна термостойкая перфорированная подложка.</p>' : '') +
+            (model.state.hasHeating ? '<p style="color:#b45309;"><b>Внимание:</b> предусмотрен тёплый пол, нужна термостойкая перфорированная подложка.</p>' : '') +
             '<br><table border="1" style="border-collapse:collapse;"><colgroup><col style="width:340px;"><col style="width:110px;"><col style="width:80px;"><col style="width:150px;"></colgroup>' +
             '<thead><tr><th class="th-header">Наименование позиции</th><th class="th-header num">Количество</th><th class="th-header">Ед. изм.</th><th class="th-header num">Сумма (₽)</th></tr></thead><tbody>' +
             rows +
             '<tr class="total-row"><td class="row-item" colspan="3" style="text-align:right;">ИТОГО ОРИЕНТИРОВОЧНО:</td>' +
             '<td class="row-item num"' + (model.costs.total > 0 ? ' x:num="' + Math.round(model.costs.total) + '"' : '') + '>' +
-            (model.costs.total > 0 ? esc(formatNumber(model.costs.total, 0)) + ' ₽' : '—') + '</td></tr>' +
+            (model.costs.total > 0 ? esc(formatNumber(model.costs.total, 0)) + ' ₽' : '') + '</td></tr>' +
             '</tbody></table>' +
             '<h3>По помещениям</h3><table border="1" style="border-collapse:collapse;">' +
             '<thead><tr><th class="th-header">Помещение</th><th class="th-header num">Площадь, м²</th><th class="th-header num">Запас</th><th class="th-header num">С запасом, м²</th></tr></thead>' +
@@ -1092,7 +1092,7 @@
         if (platform === 'native') {
             if (window.navigator.share) {
                 window.navigator.share({ title: 'Смета Kevloro', text: calculationSummary, url: window.location.href.split('#')[0] })
-                    .catch(function () { /* отмена — не ошибка */ });
+                    .catch(function () { /* отмена это не ошибка */ });
             } else {
                 copyText(calculationSummary);
             }
@@ -1172,7 +1172,7 @@
     if ('serviceWorker' in window.navigator) {
         window.addEventListener('load', function () {
             window.navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(function (registration) {
-                registration.update().catch(function () { /* нет сети — не страшно */ });
+                registration.update().catch(function () { /* нет сети не страшно */ });
                 window.setInterval(function () {
                     registration.update().catch(function () { /* игнорируем */ });
                 }, 30 * 60 * 1000);
@@ -1235,7 +1235,7 @@
             });
             return;
         }
-        toast('Установка: в Chrome — меню «Установить приложение», в Safari — «Поделиться» → «На экран Домой».');
+        toast('Установка: в Chrome меню «Установить приложение», в Safari «Поделиться» → «На экран Домой».');
     });
 
     on($('pwaCloseBtn'), 'click', function () {

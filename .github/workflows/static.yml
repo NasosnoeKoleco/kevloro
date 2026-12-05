@@ -35,6 +35,7 @@ jobs:
           node tools/test-core.mjs
           node tools/test-calculators.mjs
           node tools/check.mjs
+          node tools/style-check.mjs
 
       - name: Prepare site directory
         run: |

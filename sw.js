@@ -1,12 +1,12 @@
 /*!
- * Kevloro 2.0 — service worker.
+ * Kevloro 2.0: service worker.
  *
- * Стратегия: сеть в приоритете (с таймаутом), кэш — резерв для офлайна.
+ * Стратегия: сеть в приоритете (с таймаутом), кэш служит резервом для офлайна.
  * Так пользователь всегда получает свежий HTML и свежие app.js/core.js,
  * а без интернета калькулятор продолжает работать.
  */
 
-var CACHE_VERSION = 'kevloro-v15';
+var CACHE_VERSION = 'kevloro-v16';
 var NETWORK_TIMEOUT = 3000;
 
 var PRECACHE = [

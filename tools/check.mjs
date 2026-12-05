@@ -121,7 +121,7 @@ for (const file of ALL_PAGES) {
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
     const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
     if (duplicates.length > 0) {
-        fail(`${file}: дублирующиеся id — ${[...new Set(duplicates)].join(', ')}`);
+        fail(`${file}: дублирующиеся id: ${[...new Set(duplicates)].join(', ')}`);
     }
     info.ids = new Set(ids);
 
@@ -204,7 +204,7 @@ for (const file of ALL_PAGES) {
         try {
             info.jsonLd.push(JSON.parse(match[1]));
         } catch (error) {
-            fail(`${file}: битый JSON-LD — ${error.message}`);
+            fail(`${file}: битый JSON-LD: ${error.message}`);
         }
     }
 
@@ -239,7 +239,7 @@ function checkIds(scriptFile, pages, pattern, label) {
         const info = pageInfo.get(file);
         const missing = [...ids].filter((id) => !info.ids.has(id));
         if (missing.length > 0) {
-            fail(`${file}: ${scriptFile} ищет отсутствующие id — ${missing.join(', ')}`);
+            fail(`${file}: ${scriptFile} ищет отсутствующие id: ${missing.join(', ')}`);
         }
     }
     ok(`${label}: ${ids.size} id, все найдены`);
@@ -300,10 +300,10 @@ for (const file of ALL_PAGES) {
     const missingInSchema = visible.filter((question) => !schema.includes(question));
     const extraInSchema = schema.filter((question) => !visible.includes(question));
     if (missingInSchema.length > 0) {
-        fail(`${file}: вопросы есть на странице, но не в FAQPage — ${missingInSchema.join(' | ')}`);
+        fail(`${file}: вопросы есть на странице, но не в FAQPage: ${missingInSchema.join(' | ')}`);
     }
     if (extraInSchema.length > 0) {
-        fail(`${file}: вопросы есть в FAQPage, но не на странице — ${extraInSchema.join(' | ')}`);
+        fail(`${file}: вопросы есть в FAQPage, но не на странице: ${extraInSchema.join(' | ')}`);
     }
     ok(`${file}: FAQ ${visible.length} вопросов совпадает с разметкой`);
 }
@@ -380,7 +380,7 @@ const blockedAgents = new Set();
 }
 for (const bot of ['gptbot', 'ccbot', 'claudebot', 'google-extended', 'bytespider', 'meta-externalagent']) {
     if (!blockedAgents.has(bot)) {
-        fail(`robots.txt: ${bot} не заблокирован — контент уйдёт в обучение ИИ`);
+        fail(`robots.txt: ${bot} не заблокирован, контент уйдёт в обучение ИИ`);
     }
 }
 ok(`robots.txt: ${blockedAgents.size} краулеров ИИ заблокированы`);
@@ -391,7 +391,7 @@ if (exists('ads.txt')) {
     const ads = read('ads.txt');
     const adsLines = ads.split('\n').filter((line) => line.trim() && !line.trim().startsWith('#'));
     if (adsLines.length < 10) {
-        fail('ads.txt: подозрительно мало записей — файл обрезан?');
+        fail('ads.txt: подозрительно мало записей, файл обрезан?');
     }
     if (!ads.includes('1092363493')) {
         fail('ads.txt: не найден ID площадки 1092363493');
@@ -408,7 +408,7 @@ let manifest;
 try {
     manifest = JSON.parse(read('manifest.json'));
 } catch (error) {
-    fail(`manifest.json: невалидный JSON — ${error.message}`);
+    fail(`manifest.json: невалидный JSON: ${error.message}`);
 }
 
 if (manifest) {
@@ -595,7 +595,7 @@ for (const file of ALL_PAGES) {
 // Каждый калькулятор ссылается на блог
 for (const file of [...APP_PAGES.map((page) => page.file), ...ENGINE_PAGES.map((page) => page.file), ...CONTENT_PAGES.map((page) => page.file)]) {
     if (!pageInfo.get(file).html.includes('href="/blog/"')) {
-        fail(`${file}: нет ссылки на /blog/ — блог должен быть связан с калькуляторами`);
+        fail(`${file}: нет ссылки на /blog/, блог должен быть связан с калькуляторами`);
     }
 }
 

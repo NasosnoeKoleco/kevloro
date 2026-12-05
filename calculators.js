@@ -1,6 +1,6 @@
 /*! © 2026 kevloro.ru · защитная метка kv-7f3a91c4-2026 · все права защищены */
 /*!
- * Kevloro 2.2 — реестр калькуляторов отделки.
+ * Kevloro 2.2: реестр калькуляторов отделки.
  *
  * Каждый калькулятор описывает поля ввода и функцию compute(state),
  * которая возвращает готовые группы строк для интерфейса, экспорта и печати.
@@ -88,9 +88,9 @@
                     { id: 'area', label: 'Площадь укладки', unit: 'м²', type: 'number', min: 0, step: 0.1, value: 20, width: 'half' },
                     {
                         id: 'reserve', label: 'Запас на подрезку', type: 'select', value: 10, width: 'half', options: [
-                            { value: 5, label: 'Прямая укладка — 5 %' },
-                            { value: 10, label: 'По диагонали — 10 %' },
-                            { value: 15, label: 'Сложный расклад — 15 %' }
+                            { value: 5, label: 'Прямая укладка (5 %)' },
+                            { value: 10, label: 'По диагонали (10 %)' },
+                            { value: 15, label: 'Сложный расклад (15 %)' }
                         ]
                     }
                 ]
@@ -109,10 +109,10 @@
                 fields: [
                     {
                         id: 'trowel', label: 'Гребёнка шпателя', type: 'select', value: 8, width: 'half', options: [
-                            { value: 6, label: '6 мм — плитка до 20 см' },
-                            { value: 8, label: '8 мм — плитка 20–40 см' },
-                            { value: 10, label: '10 мм — плитка 40–60 см' },
-                            { value: 12, label: '12 мм — крупный формат' }
+                            { value: 6, label: '6 мм, плитка до 20 см' },
+                            { value: 8, label: '8 мм, плитка 20–40 см' },
+                            { value: 10, label: '10 мм, плитка 40–60 см' },
+                            { value: 12, label: '12 мм, крупный формат' }
                         ]
                     },
                     { id: 'glueBag', label: 'Мешок клея', unit: 'кг', type: 'number', min: 1, step: 5, value: 25, width: 'half' },
@@ -136,7 +136,7 @@
             var warnings = [];
 
             if (area <= 0) {
-                warnings.push('Укажите площадь укладки — без неё расчёт невозможен.');
+                warnings.push('Укажите площадь укладки: без неё расчёт невозможен.');
             }
             if (packArea <= 0) {
                 warnings.push('Укажите площадь плитки в упаковке.');
@@ -342,11 +342,11 @@
                 fields: [
                     {
                         id: 'paintType', label: 'Тип краски', type: 'select', value: 'water', width: 'half', options: [
-                            { value: 'water', label: 'Водоэмульсионная — 0,12 л/м²' },
-                            { value: 'acryl', label: 'Акриловая — 0,10 л/м²' },
-                            { value: 'latex', label: 'Латексная — 0,10 л/м²' },
-                            { value: 'email', label: 'Эмаль — 0,12 л/м²' },
-                            { value: 'oil', label: 'Масляная — 0,15 л/м²' }
+                            { value: 'water', label: 'Водоэмульсионная (0,12 л/м²)' },
+                            { value: 'acryl', label: 'Акриловая (0,10 л/м²)' },
+                            { value: 'latex', label: 'Латексная (0,10 л/м²)' },
+                            { value: 'email', label: 'Эмаль (0,12 л/м²)' },
+                            { value: 'oil', label: 'Масляная (0,15 л/м²)' }
                         ]
                     },
                     {
@@ -441,16 +441,16 @@
                 fields: [
                     {
                         id: 'mix', label: 'Тип смеси', type: 'select', value: 'peskobeton', width: 'half', options: [
-                            { value: 'peskobeton', label: 'Пескобетон М300 — 2,0 кг/м² на 1 мм' },
-                            { value: 'cps', label: 'ЦПС — 1,8 кг/м² на 1 мм' },
-                            { value: 'nalivnoy', label: 'Наливной пол — 1,6 кг/м² на 1 мм' }
+                            { value: 'peskobeton', label: 'Пескобетон М300 (2,0 кг/м² на 1 мм)' },
+                            { value: 'cps', label: 'ЦПС (1,8 кг/м² на 1 мм)' },
+                            { value: 'nalivnoy', label: 'Наливной пол (1,6 кг/м² на 1 мм)' }
                         ]
                     },
                     {
                         id: 'reserve', label: 'Запас на неровности', type: 'select', value: 10, width: 'half', options: [
-                            { value: 5, label: 'Ровное основание — 5 %' },
-                            { value: 10, label: 'Обычное — 10 %' },
-                            { value: 15, label: 'Сильные перепады — 15 %' }
+                            { value: 5, label: 'Ровное основание (5 %)' },
+                            { value: 10, label: 'Обычное основание (10 %)' },
+                            { value: 15, label: 'Сильные перепады (15 %)' }
                         ]
                     },
                     { id: 'bagWeight', label: 'Вес мешка', unit: 'кг', type: 'number', min: 1, step: 5, value: 25, width: 'half' },
@@ -543,16 +543,16 @@
                     { id: 'perimeter', label: 'Периметр помещения', unit: 'м', type: 'number', min: 0, step: 0.5, value: 18, width: 'half', hint: 'Нужен для направляющего профиля' },
                     {
                         id: 'reserve', label: 'Запас на подрезку', type: 'select', value: 10, width: 'half', options: [
-                            { value: 5, label: 'Простая стена — 5 %' },
-                            { value: 10, label: 'Обычный случай — 10 %' },
-                            { value: 15, label: 'Потолок и углы — 15 %' }
+                            { value: 5, label: 'Простая стена (5 %)' },
+                            { value: 10, label: 'Обычный случай (10 %)' },
+                            { value: 15, label: 'Потолок и углы (15 %)' }
                         ]
                     },
                     {
                         id: 'sheet', label: 'Лист', type: 'select', value: 3, width: 'half', options: [
-                            { value: 3, label: '1200 × 2500 — 3,0 м²' },
-                            { value: 3.6, label: '1200 × 3000 — 3,6 м²' },
-                            { value: 2.16, label: '1200 × 1800 — 2,16 м²' }
+                            { value: 3, label: '1200 × 2500 (3,0 м²)' },
+                            { value: 3.6, label: '1200 × 3000 (3,6 м²)' },
+                            { value: 2.16, label: '1200 × 1800 (2,16 м²)' }
                         ]
                     }
                 ]
@@ -562,8 +562,8 @@
                 fields: [
                     {
                         id: 'studStep', label: 'Шаг стоек', type: 'select', value: 0.6, width: 'half', options: [
-                            { value: 0.6, label: '60 см — под 1200 мм лист' },
-                            { value: 0.4, label: '40 см — под нагрузку' }
+                            { value: 0.6, label: '60 см, под лист 1200 мм' },
+                            { value: 0.4, label: '40 см, под нагрузку' }
                         ]
                     },
                     { id: 'priceSheet', label: 'Цена листа', unit: '₽', type: 'number', min: 0, step: 10, value: 0, width: 'half', placeholder: 'например, 900' },
@@ -587,7 +587,7 @@
             var areaGross = area * (1 + reserve / 100);
             var sheets = ceilSafe(areaGross / sheet);
 
-            // Стойки: на 1 м² при шаге 60 см уходит ~1,7 м профиля, при 40 см — 2,5 м.
+            // Стойки: на 1 м² при шаге 60 см уходит ~1,7 м профиля, при 40 см уже 2,5 м.
             var cdPerM2 = step <= 0.4 ? 2.5 : 1.7;
             var cdLength = area * cdPerM2 + perimeter * 0.5;
             var cdPieces = ceilSafe(cdLength / 3);
@@ -661,9 +661,9 @@
                 fields: [
                     {
                         id: 'mix', label: 'Тип штукатурки', type: 'select', value: 'gips', width: 'half', options: [
-                            { value: 'gips', label: 'Гипсовая — 9 кг/м² на 10 мм' },
-                            { value: 'cement', label: 'Цементная — 16 кг/м² на 10 мм' },
-                            { value: 'decor', label: 'Декоративная — 3 кг/м² на 10 мм' }
+                            { value: 'gips', label: 'Гипсовая (9 кг/м² на 10 мм)' },
+                            { value: 'cement', label: 'Цементная (16 кг/м² на 10 мм)' },
+                            { value: 'decor', label: 'Декоративная (3 кг/м² на 10 мм)' }
                         ]
                     },
                     { id: 'bagWeight', label: 'Вес мешка', unit: 'кг', type: 'number', min: 1, step: 5, value: 30, width: 'half' },
@@ -752,9 +752,9 @@
                     {
                         id: 'system', label: 'Система', type: 'select', value: 'mat', width: 'half', options: [
                             { value: 'mat', label: 'Мат 150 Вт/м²' },
-                            { value: 'cable10', label: 'Кабель, шаг 10 см — 180 Вт/м²' },
-                            { value: 'cable125', label: 'Кабель, шаг 12,5 см — 144 Вт/м²' },
-                            { value: 'cable15', label: 'Кабель, шаг 15 см — 120 Вт/м²' },
+                            { value: 'cable10', label: 'Кабель, шаг 10 см (180 Вт/м²)' },
+                            { value: 'cable125', label: 'Кабель, шаг 12,5 см (144 Вт/м²)' },
+                            { value: 'cable15', label: 'Кабель, шаг 15 см (120 Вт/м²)' },
                             { value: 'film', label: 'Плёночный пол 150 Вт/м²' }
                         ]
                     },
@@ -785,10 +785,10 @@
             var recommends = power > 3500 ? 'отдельная линия 2,5 мм², автомат 16 А' : 'линия 1,5 мм², автомат 10 А';
 
             if (power > 0 && power < 150) {
-                warnings.push('Мощность меньше 150 Вт — обогрев будет ощущаться слабо, проверьте площадь.');
+                warnings.push('Мощность меньше 150 Вт: обогрев будет ощущаться слабо, проверьте площадь.');
             }
             if (power > 5000) {
-                warnings.push('Мощность выше 5 кВт — нужна отдельная линия и согласование с электриком.');
+                warnings.push('Мощность выше 5 кВт: нужна отдельная линия и согласование с электриком.');
             }
 
             var costSystem = area * positive(state.priceM2);
@@ -845,8 +845,8 @@
                     { id: 'area', label: 'Площадь помещения', unit: 'м²', type: 'number', min: 0, step: 0.5, value: 20, width: 'half' },
                     {
                         id: 'reserve', label: 'Запас на нахлёст', type: 'select', value: 5, width: 'half', options: [
-                            { value: 5, label: '5 % — обычная комната' },
-                            { value: 10, label: '10 % — сложная геометрия' }
+                            { value: 5, label: '5 % (обычная комната)' },
+                            { value: 10, label: '10 % (сложная геометрия)' }
                         ]
                     }
                 ]
@@ -854,7 +854,7 @@
             {
                 title: 'Рулон',
                 fields: [
-                    { id: 'rollArea', label: 'Площадь рулона', unit: 'м²', type: 'number', min: 0.5, step: 0.5, value: 10, width: 'half', hint: 'Стандарт — 10 м², бывает 15 и 20' },
+                    { id: 'rollArea', label: 'Площадь рулона', unit: 'м²', type: 'number', min: 0.5, step: 0.5, value: 10, width: 'half', hint: 'Стандарт 10 м², бывает 15 и 20' },
                     { id: 'priceRoll', label: 'Цена рулона', unit: '₽', type: 'number', min: 0, step: 10, value: 0, width: 'half', placeholder: 'например, 850' }
                 ]
             }

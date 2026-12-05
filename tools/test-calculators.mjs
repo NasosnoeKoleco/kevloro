@@ -43,7 +43,7 @@ function findRow(result, labelPart) {
     throw new Error(`строка «${labelPart}» не найдена`);
 }
 
-console.log('Kevloro calculators.js — автотесты\n');
+console.log('Kevloro calculators.js: автотесты\n');
 
 /* ------------------------------------------------------------------ плитка */
 
@@ -122,13 +122,13 @@ test('обои: широкий рулон сокращает число поло
     assert.ok(findRow(wide, 'Полотен нужно').value < findRow(narrow, 'Полотен нужно').value);
 });
 
-test('обои: полотно выше рулона — предупреждение вместо деления на ноль', () => {
+test('обои: полотно выше рулона: предупреждение вместо деления на ноль', () => {
     const result = Calcs.oboi.compute({ length: 5, width: 4, height: 12, windows: 0, doors: 0, rollWidth: 0.53, rollLength: 10.05 });
     assert.equal(findRow(result, 'Полотен в одном рулоне').value, 0);
     assert.ok(result.warnings.some((text) => text.includes('рулона')));
 });
 
-test('обои: клей — одна пачка на пять рулонов', () => {
+test('обои: клей: одна пачка на пять рулонов', () => {
     const result = Calcs.oboi.compute({ length: 5, width: 4, height: 2.7, windows: 1, doors: 1, rollWidth: 0.53, rollLength: 10.05, priceRoll: 3000, priceGlue: 400 });
     const rolls = findRow(result, 'Рулонов').value;
     assert.equal(findRow(result, 'Клей').value, Math.ceil(rolls / 5));
@@ -169,7 +169,7 @@ test('краска: стоимость и итог', () => {
     assert.equal(result.total, 2 * 2200 + 1 * 900);
 });
 
-test('краска: ноль площади — предупреждение и нули', () => {
+test('краска: ноль площади: предупреждение и нули', () => {
     const result = Calcs.kraska.compute({ area: 0 });
     assert.equal(result.total, 0);
     assert.ok(result.warnings.length > 0);
@@ -205,7 +205,7 @@ test('стяжка: грунтовка и стоимость', () => {
     assert.equal(result.total, 88 * 320 + 700);
 });
 
-test('стяжка: нулевая толщина — предупреждение', () => {
+test('стяжка: нулевая толщина: предупреждение', () => {
     const result = Calcs.styazhka.compute({ area: 20, thickness: 0 });
     assert.equal(result.total, 0);
     assert.ok(result.warnings.some((text) => text.includes('толщину')));
@@ -271,7 +271,7 @@ test('гипсокартон: стоимость и итог', () => {
     assert.equal(result.total, 8 * 900 + 22 * 350 + 30 * 30);
 });
 
-test('гипсокартон: нулевая площадь — предупреждение', () => {
+test('гипсокартон: нулевая площадь: предупреждение', () => {
     const result = Calcs.gipsokarton.compute({ area: 0 });
     assert.equal(result.total, 0);
     assert.ok(result.warnings.length > 0);
@@ -340,7 +340,7 @@ test('тёплый пол: стоимость системы и терморег
     assert.equal(result.total, 10 * 2500 + 3500);
 });
 
-test('тёплый пол: нулевая площадь — предупреждение', () => {
+test('тёплый пол: нулевая площадь: предупреждение', () => {
     const result = Calcs.teplyyPol.compute({ area: 0 });
     assert.equal(result.total, 0);
     assert.ok(result.warnings.length > 0);
@@ -366,7 +366,7 @@ test('подложка: стоимость и остаток', () => {
     assert.equal(findRow(result, 'Остаток').value, 10);
 });
 
-test('подложка: ноль площади — предупреждение', () => {
+test('подложка: ноль площади: предупреждение', () => {
     const result = Calcs.podlozhka.compute({ area: 0 });
     assert.equal(result.total, 0);
     assert.ok(result.warnings.length > 0);

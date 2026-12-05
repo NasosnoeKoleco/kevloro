@@ -8,7 +8,7 @@ Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid
 Sitemap: https://kevloro.ru/sitemap.xml
 
 # Контент и код защищены авторским правом (см. /LICENSE).
-# Обучение моделей ИИ на материалах сайта запрещено — соответствующим
+# Обучение моделей ИИ на материалах сайта запрещено: соответствующим
 # краулерам доступ закрыт. Поисковые и цитирующие боты работают как обычно.
 
 User-agent: GPTBot

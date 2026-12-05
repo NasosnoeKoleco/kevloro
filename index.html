@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Калькулятор напольных покрытий — смета ламината и SPC | Kevloro</title>
+    <title>Калькулятор напольных покрытий: смета ламината и SPC | Kevloro</title>
     <meta name="description" content="Онлайн-калькулятор напольных покрытий: упаковки ламината, SPC и керамогранита, подложка, плинтус, фурнитура. Смета в Excel, работает офлайн.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://kevloro.ru/">
@@ -28,18 +28,18 @@
     <meta property="og:site_name" content="Kevloro">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:url" content="https://kevloro.ru/">
-    <meta property="og:title" content="Калькулятор напольных покрытий — смета ламината и SPC">
+    <meta property="og:title" content="Калькулятор напольных покрытий: смета ламината и SPC">
     <meta property="og:description" content="Упаковки ламината, SPC и керамогранита, подложка, плинтус и фурнитура в одной смете. Экспорт в Excel и печать бланка. Работает офлайн.">
     <meta property="og:image" content="https://kevloro.ru/og-image.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Kevloro — калькулятор напольных покрытий и сметы">
+    <meta property="og:image:alt" content="Kevloro: калькулятор напольных покрытий и сметы">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Калькулятор напольных покрытий — смета ламината и SPC">
+    <meta name="twitter:title" content="Калькулятор напольных покрытий: смета ламината и SPC">
     <meta name="twitter:description" content="Упаковки ламината, SPC и керамогранита, подложка, плинтус и фурнитура в одной смете. Экспорт в Excel и печать бланка.">
     <meta name="twitter:image" content="https://kevloro.ru/og-image.png">
-    <meta name="twitter:image:alt" content="Kevloro — калькулятор напольных покрытий и сметы">
+    <meta name="twitter:image:alt" content="Kevloro: калькулятор напольных покрытий и сметы">
 
     <script>
         (function () {
@@ -51,7 +51,7 @@
                 if (theme === 'dark') {
                     document.documentElement.setAttribute('data-theme', 'dark');
                 }
-            } catch (error) { /* приватный режим — остаёмся на светлой теме */ }
+            } catch (error) { /* приватный режим, остаёмся на светлой теме */ }
         })();
     </script>
 
@@ -70,7 +70,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://kevloro.ru/#app",
-          "name": "Kevloro — калькулятор напольных покрытий",
+          "name": "Kevloro: калькулятор напольных покрытий",
           "url": "https://kevloro.ru/",
           "description": "Расчёт упаковок покрытия, подложки, плинтуса, углов, соединителей, заглушек и порожков. Смета с суммой, экспорт в Excel и печать бланка, работа офлайн.",
           "applicationCategory": "UtilityApplication",
@@ -108,7 +108,7 @@
               "name": "Какой запас ламината и кварцвинила закладывать при укладке?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Для прямой укладки вдоль света закладывают 5 %, для диагональной — 10 %, для «ёлочки» и модульного паркета — не менее 15 %: чем больше угловых подрезов у стен, тем больше обрезков."
+                "text": "Для прямой укладки вдоль света закладывают 5 %, для диагональной укладки 10 %, для «ёлочки» и модульного паркета не менее 15 %: чем больше угловых подрезов у стен, тем больше обрезков."
               }
             },
             {
@@ -140,7 +140,7 @@
               "name": "Работает ли калькулятор Kevloro без интернета?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Да. Это PWA: после первого открытия страница кэшируется, и все расчёты выполняются в браузере офлайн — в магазине, на объекте или в новостройке без связи."
+                "text": "Да. Это PWA: после первого открытия страница кэшируется, и все расчёты выполняются в браузере офлайн, в магазине, на объекте или в новостройке без связи."
               }
             }
           ]
@@ -216,10 +216,10 @@
             <div class="form-group" style="margin-top:10px">
                 <label for="materialPreset">Шаблон материала</label>
                 <select id="materialPreset">
-                    <option value="2.13" selected>Ламинат 8 мм — пачка 2,13 м²</option>
-                    <option value="1.85">Ламинат 12 мм — пачка 1,85 м²</option>
-                    <option value="2.60">SPC-кварцвинил — пачка 2,60 м²</option>
-                    <option value="1.48">Керамогранит 60×60 — пачка 1,48 м²</option>
+                    <option value="2.13" selected>Ламинат 8 мм, пачка 2,13 м²</option>
+                    <option value="1.85">Ламинат 12 мм, пачка 1,85 м²</option>
+                    <option value="2.60">SPC-кварцвинил, пачка 2,60 м²</option>
+                    <option value="1.48">Керамогранит 60×60, пачка 1,48 м²</option>
                     <option value="custom">Свой размер пачки</option>
                 </select>
                 <div class="notice-box" id="spcNotice">💡 Для SPC-кварцвинила подходит только плотная подложка 1–1,5 мм (не мягче 300 кПа): мягкая ломает замки при ходьбе.</div>
@@ -265,7 +265,7 @@
 
             <div class="form-group">
                 <label class="checkbox-label"><input type="checkbox" id="hasUnderfloorHeating"> В помещениях планируется тёплый пол</label>
-                <div class="notice-box" id="heatingNotice">⚠️ Термосопротивление покрытия с подложкой — не выше 0,15 м²·К/Вт, температура поверхности пола — не выше +27…+28 °C. Нужна перфорированная подложка высокой плотности.</div>
+                <div class="notice-box" id="heatingNotice">⚠️ Термосопротивление покрытия с подложкой не выше 0,15 м²·К/Вт, температура поверхности пола не выше +27…+28 °C. Нужна перфорированная подложка высокой плотности.</div>
             </div>
 
             <h2 class="section-title" style="margin-top:22px">Плинтус, фурнитура и стыки</h2>
@@ -286,7 +286,7 @@
                 <div class="col">
                     <label for="innerCornersInput">Внутренние углы (шт)</label>
                     <input type="number" id="innerCornersInput" min="0" inputmode="numeric" placeholder="авто: 4 на помещение">
-                    <div class="field-hint">Пусто — считается 4 на помещение</div>
+                    <div class="field-hint">Пусто: считается 4 на помещение</div>
                 </div>
                 <div class="col">
                     <label for="outerCornersInput">Внешние углы (шт)</label>
@@ -379,7 +379,7 @@
                     <button type="button" class="share-btn share-native" id="shareNative" title="Поделиться в другом приложении">Ещё</button>
                 </div>
 
-                <p class="results-note">Суммы ориентировочные — уточняйте цены у продавца.</p>
+                <p class="results-note">Суммы ориентировочные, уточняйте цены у продавца.</p>
             </div>
         </section>
 
@@ -392,7 +392,7 @@
 
         <section class="card" id="projectsCard" aria-labelledby="projects-heading">
             <h2 class="section-title" id="projects-heading">Мои сметы</h2>
-            <p class="field-hint" style="margin:8px 0 12px">Сохраняйте расчёты для разных объектов — они хранятся только в этом браузере.</p>
+            <p class="field-hint" style="margin:8px 0 12px">Сохраняйте расчёты для разных объектов: они хранятся только в этом браузере.</p>
             <div class="row form-group">
                 <div class="col">
                     <label class="sr-only" for="projectNameInput">Название объекта</label>
@@ -406,13 +406,13 @@
         <section class="card" id="methodCard" aria-labelledby="method-heading">
             <h2 class="section-title" id="method-heading">Как считается смета</h2>
             <ul class="method-list" style="margin-top:10px">
-                <li><strong>Площадь помещения</strong> — длина × ширина; для сложной формы площадь и периметр вводятся вручную.</li>
-                <li><strong>Площадь с запасом</strong> — <span class="formula">площадь × (1 + запас)</span>, где запас 5 % для прямой укладки, 10 % для диагонали и 15 % для «ёлочки».</li>
-                <li><strong>Упаковки</strong> — <span class="formula">⌈площадь с запасом ÷ площадь пачки⌉</span>, округление всегда вверх.</li>
-                <li><strong>Подложка</strong> — <span class="formula">⌈площадь × 1,05 ÷ площадь рулона⌉</span>.</li>
-                <li><strong>Плинтус</strong> — <span class="formula">⌈(периметр − проёмы) × 1,05 ÷ длина планки⌉</span>.</li>
-                <li><strong>Фурнитура</strong> — внутренние углы по 4 на помещение (можно указать вручную), соединители — планки минус внутренние углы, заглушки — по числу проёмов.</li>
-                <li><strong>Сумма</strong> — по введённым ценам: покрытие, подложка, плинтус и, если заполнены, углы, соединители, заглушки, порожки и обводы труб.</li>
+                <li><strong>Площадь помещения</strong>: длина × ширина; для сложной формы площадь и периметр вводятся вручную.</li>
+                <li><strong>Площадь с запасом</strong>: <span class="formula">площадь × (1 + запас)</span>, где запас 5 % для прямой укладки, 10 % для диагонали и 15 % для «ёлочки».</li>
+                <li><strong>Упаковки</strong>: <span class="formula">⌈площадь с запасом ÷ площадь пачки⌉</span>, округление всегда вверх.</li>
+                <li><strong>Подложка</strong>: <span class="formula">⌈площадь × 1,05 ÷ площадь рулона⌉</span>.</li>
+                <li><strong>Плинтус</strong>: <span class="formula">⌈(периметр − проёмы) × 1,05 ÷ длина планки⌉</span>.</li>
+                <li><strong>Фурнитура</strong>: внутренние углы по 4 на помещение (можно указать вручную), соединители равны числу планок без внутренних углов, заглушки по числу проёмов.</li>
+                <li><strong>Сумма</strong> считается по введённым ценам на покрытие, подложку, плинтус и, если заполнены, на углы, соединители, заглушки, порожки и обводы труб.</li>
             </ul>
         </section>
 
@@ -444,7 +444,7 @@
             <div style="margin-top:10px">
                 <details>
                     <summary>Какой запас ламината и кварцвинила закладывать при укладке?</summary>
-                    <p>Для прямой укладки вдоль света закладывают 5 %, для диагональной — 10 %, для «ёлочки» и модульного паркета — не менее 15 %: чем больше угловых подрезов у стен, тем больше обрезков.</p>
+                    <p>Для прямой укладки вдоль света закладывают 5 %, для диагональной укладки 10 %, для «ёлочки» и модульного паркета не менее 15 %: чем больше угловых подрезов у стен, тем больше обрезков.</p>
                 </details>
                 <details>
                     <summary>Можно ли укладывать ламинат и SPC на тёплый пол?</summary>
@@ -460,7 +460,7 @@
                 </details>
                 <details>
                     <summary>Работает ли калькулятор Kevloro без интернета?</summary>
-                    <p>Да. Это PWA: после первого открытия страница кэшируется, и все расчёты выполняются в браузере офлайн — в магазине, на объекте или в новостройке без связи.</p>
+                    <p>Да. Это PWA: после первого открытия страница кэшируется, и все расчёты выполняются в браузере офлайн, в магазине, на объекте или в новостройке без связи.</p>
                 </details>
             </div>
         </section>
@@ -482,7 +482,7 @@
                 </a>
                 <a class="related-card" href="/igra/">
                     <strong>Передохнуть</strong>
-                    <span>Аркада про шарики и блоки — на пару минут, если надоели цифры.</span>
+                    <span>Аркада про шарики и блоки: пара минут, если надоели цифры.</span>
                 </a>
             </div>
             <p class="field-hint" style="margin-top:12px"><a href="/kalkulyatory/">Все калькуляторы отделки →</a></p>
@@ -520,7 +520,7 @@
             <a href="/igra/">Игра</a>
             <a href="/privacy.html">Конфиденциальность</a>
         </nav>
-        <p>Kevloro — бесплатные калькуляторы отделки.</p>
+        <p>Kevloro: бесплатные калькуляторы отделки.</p>
         <p>© 2026 kevloro.ru</p>
     </footer>
 </div>

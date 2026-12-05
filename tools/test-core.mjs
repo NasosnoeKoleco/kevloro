@@ -51,7 +51,7 @@ function baseState(overrides = {}) {
     };
 }
 
-console.log('Kevloro core.js — автотесты\n');
+console.log('Kevloro core.js: автотесты\n');
 
 test('площадь и периметр прямоугольной комнаты', () => {
     assert.equal(Core.roomArea(rect()), 15);
@@ -73,7 +73,7 @@ test('площадь с запасом 5 % и упаковки вверх', () =
 });
 
 test('точное деление площади на пачку не даёт лишнюю упаковку', () => {
-    // 4,26 / 2,13 = ровно 2 — погрешность float не должна превращать в 3.
+    // 4,26 / 2,13 = ровно 2: погрешность float не должна превращать в 3.
     const model = Core.computeEstimate({
         rooms: [{ type: 'custom', customArea: 4.26, customPerimeter: 8, layout: 0 }],
         packArea: 2.13
@@ -143,7 +143,7 @@ test('соединители = планки минус внутренние уг
     assert.equal(model.connectors, model.skirtingPieces - model.innerCorners);
 });
 
-test('заглушки по числу проёмов, без проёмов — 0', () => {
+test('заглушки по числу проёмов, без проёмов: 0', () => {
     assert.equal(Core.computeEstimate(baseState()).endCaps, 1);
     assert.equal(Core.computeEstimate(baseState({ rooms: [rect({ doorWidth: 0 })] })).endCaps, 0);
     assert.equal(Core.computeEstimate(baseState({ rooms: [rect({ doorWidth: 2.4 })] })).endCaps, 3);
