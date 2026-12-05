@@ -341,6 +341,51 @@ if (!/Sitemap: https:\/\/kevloro\.ru\/sitemap\.xml/.test(read('robots.txt'))) {
     fail('robots.txt: нет ссылки на sitemap');
 }
 
+// --- 6б. Права на код и контент -----------------------------------------
+const rightsFiles = ['core.js', 'app.js', 'ui.js', 'engine.js', 'calculators.js', 'ads.js', 'ads.config.js', 'styles.css'];
+if (!exists('LICENSE') || !/Все права защищены/.test(read('LICENSE'))) {
+    fail('LICENSE: нет файла с условиями использования');
+}
+const rightsMark = /защитная метка kv-7f3a91c4-2026/;
+for (const file of rightsFiles) {
+    if (!exists(file) || !rightsMark.test(read(file))) {
+        fail(`${file}: пропала защитная метка об авторских правах`);
+    }
+}
+ok(`права: LICENSE и метки в ${rightsFiles.length} файлах на месте`);
+
+// Краулеры, которых robots.txt должен блокировать (обучение моделей ИИ)
+const blockedAgents = new Set();
+{
+    let pending = [];
+    for (const raw of read('robots.txt').split(/\r?\n/)) {
+        const line = raw.replace(/#.*$/, '').trim();
+        if (!line) {
+            pending = [];
+            continue;
+        }
+        const match = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
+        if (!match) continue;
+        const key = match[1].toLowerCase();
+        const value = match[2].trim();
+        if (key === 'user-agent') {
+            pending.push(value.toLowerCase());
+            continue;
+        }
+        if (key === 'disallow' && value === '/') {
+            pending.forEach((agent) => blockedAgents.add(agent));
+        }
+        pending = [];
+    }
+}
+for (const bot of ['gptbot', 'ccbot', 'claudebot', 'google-extended', 'bytespider', 'meta-externalagent']) {
+    if (!blockedAgents.has(bot)) {
+        fail(`robots.txt: ${bot} не заблокирован — контент уйдёт в обучение ИИ`);
+    }
+}
+ok(`robots.txt: ${blockedAgents.size} краулеров ИИ заблокированы`);
+
+
 // ads.txt: подтверждение права VK продавать рекламу на площадке
 if (exists('ads.txt')) {
     const ads = read('ads.txt');

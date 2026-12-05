@@ -41,6 +41,7 @@ jobs:
           mkdir -p /tmp/site
           cp -r . /tmp/site/
           rm -rf /tmp/site/.git /tmp/site/.github /tmp/site/tools
+          rm -f /tmp/site/README.md
           touch /tmp/site/.nojekyll
 
       - name: Setup Pages
